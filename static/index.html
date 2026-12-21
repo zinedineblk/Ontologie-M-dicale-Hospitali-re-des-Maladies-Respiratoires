@@ -1,216 +1,747 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MediOnto RCR — Aide au Diagnostic Respiratoire (SNOMED CT)</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f3f6f8;
+      --bg-subtle: #e9eff3;
       --surface: #ffffff;
       --surface-alt: #f8fafc;
-      --border: #e2e8f0;
+      --surface-hover: #f1f5f9;
+      --border: #dfe6ed;
+      --border-strong: #cbd5e1;
       --text: #0f172a;
-      --muted: #475569;
+      --text-secondary: #334155;
+      --muted: #64748b;
+
       --primary: #0f766e;
-      --primary-light: #ccfbf1;
-      --primary-dark: #115e59;
+      --primary-hover: #0d625b;
+      --primary-soft: #e6f7f5;
+      --primary-border: #99e2d8;
+      --primary-text: #0b4f4a;
+
       --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --accent-border: #bae6fd;
+
+      --owl: #6d28d9;
+      --owl-soft: #f3e8ff;
+      --owl-border: #ddd6fe;
+
       --danger: #dc2626;
-      --danger-bg: #fef2f2;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+
       --warn: #d97706;
-      --warn-bg: #fffbeb;
-      --ok: #16a34a;
-      --ok-bg: #f0fdf4;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --ok-text: #065f46;
+
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --graph-bg: #f8fafc;
+      --graph-grid: rgba(15, 23, 42, 0.05);
+      --graph-edge: rgba(100, 116, 139, 0.42);
+      --graph-label: #0f172a;
+      --graph-label-bg: rgba(255, 255, 255, 0.85);
+
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --nav-bg: rgba(255, 255, 255, 0.86);
+
+      --radius-sm: 8px;
+      --radius: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 32px -8px rgba(15, 23, 42, 0.14);
+      --ring: 0 0 0 3px rgba(15, 118, 110, 0.18);
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, ui-monospace, monospace;
+      --transition: 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #111a2e;
+      --surface: #131c31;
+      --surface-alt: #0f172a;
+      --surface-hover: #1b2640;
+      --border: #23304a;
+      --border-strong: #334566;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-soft: rgba(20, 184, 166, 0.14);
+      --primary-border: rgba(20, 184, 166, 0.38);
+      --primary-text: #5eead4;
+
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.34);
+
+      --owl: #a78bfa;
+      --owl-soft: rgba(167, 139, 250, 0.14);
+      --owl-border: rgba(167, 139, 250, 0.34);
+
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.34);
+      --danger-text: #fca5a5;
+
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.34);
+      --warn-text: #fcd34d;
+
+      --ok: #34d399;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --ok-border: rgba(52, 211, 153, 0.34);
+      --ok-text: #6ee7b7;
+
+      --code-bg: #080d19;
+      --code-text: #e2e8f0;
+      --graph-bg: #090f1d;
+      --graph-grid: rgba(148, 163, 184, 0.06);
+      --graph-edge: rgba(148, 163, 184, 0.32);
+      --graph-label: #e2e8f0;
+      --graph-label-bg: rgba(9, 15, 29, 0.82);
+
+      --header-bg: rgba(15, 23, 42, 0.88);
+      --nav-bg: rgba(19, 28, 49, 0.88);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.22);
+      --shadow-lg: 0 16px 36px -8px rgba(0, 0, 0, 0.5);
+      --ring: 0 0 0 3px rgba(20, 184, 166, 0.24);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -12%, rgba(15, 118, 110, 0.09), transparent 70%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
-      color: #fff;
-      padding: 18px 28px;
+    /* Icons */
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ico-sm { width: 14px; height: 14px; }
+    .ico-lg { width: 20px; height: 20px; }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 13px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 12px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
     }
-    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
-    .brand p { font-size: 0.84rem; color: #cbd5e1; }
-    .header-badges { display: flex; gap: 8px; flex-wrap: wrap; }
-    .hbadge {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 4px 10px;
-      border-radius: 999px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px -4px rgba(15, 118, 110, 0.45);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .brand h1 span { color: var(--primary); }
+    .brand p {
       font-size: 0.78rem;
-      font-weight: 600;
+      color: var(--muted);
+      font-weight: 500;
     }
 
-    nav.tabs {
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .hbadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .hbadge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .hbadge:nth-child(2)::before { background: var(--accent); }
+    .hbadge:nth-child(3)::before { background: var(--owl); }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: var(--surface);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .theme-toggle:focus-visible { outline: none; box-shadow: var(--ring); }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    /* Navigation Tabs */
+    nav.tabs {
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 0 28px;
+    }
+    .tabs-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
       display: flex;
       gap: 6px;
       overflow-x: auto;
+      scrollbar-width: none;
     }
+    .tabs-inner::-webkit-scrollbar { display: none; }
     nav.tabs button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: none;
       border: none;
-      border-bottom: 3px solid transparent;
-      padding: 13px 18px;
-      font-size: 0.92rem;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.15s ease;
+      white-space: nowrap;
+      transition: color var(--transition);
     }
-    nav.tabs button:hover { color: var(--primary); }
-    nav.tabs button.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
+    nav.tabs button::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 3px 3px 0 0;
+      background: var(--primary);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+    nav.tabs button:hover { color: var(--text); }
+    nav.tabs button.active { color: var(--primary); }
+    nav.tabs button.active::after { transform: scaleX(1); }
+    nav.tabs button:focus-visible { outline: none; box-shadow: inset var(--ring); border-radius: 6px; }
+    .tab-num {
+      display: inline-grid;
+      place-items: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--muted);
+      transition: all var(--transition);
+    }
+    nav.tabs button.active .tab-num {
+      background: var(--primary-soft);
+      color: var(--primary-text);
     }
 
-    main { max-width: 1380px; margin: 22px auto; padding: 0 22px 40px; }
+    /* Main Layout */
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+    }
     .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel.active {
+      display: block;
+      animation: panelFade 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: 420px 1fr;
-      gap: 20px;
+      grid-template-columns: 420px minmax(0, 1fr);
+      gap: 22px;
       align-items: start;
     }
-    @media (max-width: 980px) {
+    .sticky-col {
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 1060px) {
       .grid-2 { grid-template-columns: 1fr; }
+      .sticky-col { position: static; }
     }
 
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+      transition: border-color var(--transition), background-color 0.22s ease;
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
     .card h2 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      letter-spacing: -0.015em;
       color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 0;
+    }
+    .card-subtitle {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .card h3 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 18px 0 9px;
+      color: var(--muted);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .card h3 { font-size: 0.92rem; font-weight: 700; margin: 14px 0 8px; color: var(--muted); }
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
 
+    /* Form Controls */
     label.field-label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
     }
-    input[type="text"], input[type="number"], select, textarea {
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    select,
+    textarea {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.88rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.86rem;
       background: var(--surface-alt);
       color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
     }
+    input:hover, select:hover, textarea:hover { border-color: var(--border-strong); }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: var(--ring);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box .ico {
+      position: absolute;
+      left: 11px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-box input { padding-left: 34px; }
+
     .vitals-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
+    .unit-input {
+      position: relative;
+    }
+    .unit-input input {
+      padding-right: 34px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .unit-suffix {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .vital-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 4px;
+      min-height: 15px;
+      color: var(--muted);
+    }
+    .vital-hint.warn { color: var(--warn); }
+    .vital-hint.danger { color: var(--danger); }
+    .vital-hint.ok { color: var(--ok); }
 
+    /* Chips */
+    .chip-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .chip-count {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-variant-numeric: tabular-nums;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .chip-count.risk {
+      background: var(--warn-soft);
+      color: var(--warn-text);
+    }
     .chip-group {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      max-height: 195px;
+      max-height: 196px;
       overflow-y: auto;
-      padding: 4px 0;
+      padding: 4px 2px 6px 0;
     }
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
-      font-size: 0.79rem;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
       cursor: pointer;
       user-select: none;
-      transition: all 0.12s ease;
+      transition: all var(--transition);
     }
-    .chip:hover { border-color: var(--primary); }
-    .chip.selected {
-      background: var(--primary-light);
+    .chip:hover {
       border-color: var(--primary);
-      color: var(--primary-dark);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .chip.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-text);
       font-weight: 600;
+      box-shadow: 0 1px 4px rgba(15, 118, 110, 0.14);
     }
+    .chip.selected::before {
+      content: "✓";
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .chip.risk:hover { border-color: var(--warn); }
     .chip.risk.selected {
-      background: #fef3c7;
-      border-color: #d97706;
-      color: #92400e;
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--warn-text);
+      box-shadow: 0 1px 4px rgba(217, 119, 6, 0.14);
     }
+    .chip.filtered-out { display: none; }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.9rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.87rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all var(--transition);
+      white-space: nowrap;
     }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; margin-top: 14px; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: #e2e8f0; color: var(--text); width: auto; }
-    .btn-secondary:hover { background: #cbd5e1; }
-
-    .triage-banner {
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      border-left: 5px solid;
+    .btn:active { transform: scale(0.985); }
+    .btn:focus-visible { outline: none; box-shadow: var(--ring); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px -3px rgba(15, 118, 110, 0.45);
     }
-    .triage-URGENT { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; }
-    .triage-MODÉRÉ { background: var(--warn-bg); border-color: var(--warn); color: #92400e; }
-    .triage-FAIBLE { background: var(--ok-bg); border-color: var(--ok); color: #166534; }
+    [data-theme="dark"] .btn-primary { color: #042f2e; font-weight: 700; }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 6px 16px -3px rgba(15, 118, 110, 0.55);
+      transform: translateY(-1px);
+    }
+    .btn-full { width: 100%; }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 9px;
+      font-size: 0.76rem;
+    }
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 0.79rem; border-radius: 7px; }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
 
-    .diag-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
+    /* Spinner & Loading */
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-state, .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      gap: 10px;
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
       background: var(--surface-alt);
     }
+    .empty-state-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+    }
+    .empty-state strong { color: var(--text); font-size: 0.94rem; }
+    .empty-state p { font-size: 0.83rem; max-width: 380px; }
+
+    /* Triage Banner */
+    .triage-banner {
+      padding: 15px 18px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid;
+      border-left-width: 5px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .triage-banner-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    [data-theme="dark"] .triage-banner-icon { background: rgba(0, 0, 0, 0.22); }
+    .triage-banner-body { flex: 1; min-width: 0; }
+    .triage-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .triage-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .triage-URGENT {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      border-left-color: var(--danger);
+      color: var(--danger-text);
+    }
+    .triage-URGENT .triage-pill { background: var(--danger); color: #fff; }
+    .triage-MODÉRÉ {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      border-left-color: var(--warn);
+      color: var(--warn-text);
+    }
+    .triage-MODÉRÉ .triage-pill { background: var(--warn); color: #fff; }
+    .triage-FAIBLE {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+      border-left-color: var(--ok);
+      color: var(--ok-text);
+    }
+    .triage-FAIBLE .triage-pill { background: var(--ok); color: #fff; }
+
+    /* Diagnostic Result Cards */
+    .diag-list { display: grid; gap: 12px; }
+    .diag-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--surface-alt);
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .diag-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
     .diag-item.top {
-      background: #f0fdfa;
-      border-color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      box-shadow: 0 4px 16px -6px rgba(15, 118, 110, 0.25);
     }
     .diag-header {
       display: flex;
@@ -219,177 +750,802 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .diag-title { font-weight: 700; font-size: 1rem; }
-    .score-pill {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
+    .diag-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .diag-rank {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .diag-item.top .diag-rank {
       background: var(--primary);
       color: #fff;
     }
+    [data-theme="dark"] .diag-item.top .diag-rank { color: #042f2e; }
+    .diag-title { font-weight: 700; font-size: 0.99rem; color: var(--text); }
+    .top-badge {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--primary);
+      color: #fff;
+    }
+    [data-theme="dark"] .top-badge { color: #042f2e; }
+
+    .score-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .diag-item.top .score-pill {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    [data-theme="dark"] .diag-item.top .score-pill { color: #042f2e; }
+
     .progress-bar {
       height: 7px;
-      background: #e2e8f0;
+      background: var(--border);
       border-radius: 999px;
       overflow: hidden;
-      margin: 8px 0;
+      margin: 10px 0;
     }
-    .progress-fill { height: 100%; background: var(--primary); }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      transition: width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
 
+    .diag-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .diag-meta-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .diag-meta-value { color: var(--text-secondary); }
+
+    /* Tags & Badges */
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
     .tag {
-      display: inline-block;
-      padding: 2px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
       border-radius: 6px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
-      margin: 2px 4px 2px 0;
-      background: #e2e8f0;
-      color: #334155;
-    }
-    .tag.snomed { background: #e0f2fe; color: #0369a1; }
-    .tag.owl { background: #ede9fe; color: #6d28d9; }
-    .tag.med { background: #dcfce7; color: #15803d; }
-    .tag.danger { background: #fee2e2; color: #b91c1c; }
-
-    .trace-list { list-style: none; padding-left: 0; }
-    .trace-list li {
-      padding: 7px 10px;
-      margin-bottom: 6px;
-      background: #f8fafc;
-      border-left: 3px solid var(--accent);
-      font-size: 0.84rem;
-      border-radius: 4px;
-    }
-
-    /* Knowledge Graph Canvas */
-    #graph-container {
-      position: relative;
-      height: 600px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #0f172a;
-      overflow: hidden;
+      background: var(--surface);
+      color: var(--text-secondary);
+      line-height: 1.3;
     }
-    canvas#kg-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
-    .graph-legend {
+    .tag.snomed {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+    }
+    .tag.owl {
+      background: var(--owl-soft);
+      border-color: var(--owl-border);
+      color: var(--owl);
+    }
+    .tag.med {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      padding: 5px 10px;
+      font-size: 0.79rem;
+      border-radius: 8px;
+    }
+    .tag.danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+      padding: 5px 10px;
+      font-size: 0.79rem;
+      border-radius: 8px;
+    }
+    .tag.inferred-organ {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+    .tag.iri {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary-text);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    /* Medication Panels */
+    .rx-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .rx-box {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .rx-box.safe { border-color: var(--ok-border); background: var(--ok-soft); }
+    .rx-box.blocked { border-color: var(--danger-border); background: var(--danger-soft); }
+    .rx-box-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rx-box.safe .rx-box-title { color: var(--ok-text); }
+    .rx-box.blocked .rx-box-title { color: var(--danger-text); }
+
+    /* Trace Timeline */
+    .trace-list {
+      list-style: none;
+      position: relative;
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+    .trace-list::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border-strong);
+      border-radius: 99px;
+    }
+    .trace-list li {
+      position: relative;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      border-radius: 9px;
+    }
+    .trace-list li::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 14px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .trace-list li code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--owl-soft);
+      color: var(--owl);
+    }
+
+    /* Knowledge Graph */
+    .graph-toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 12px;
+    }
+    .graph-toolbar-left, .graph-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .graph-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .legend-pill:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .legend-pill.off {
+      opacity: 0.42;
+      text-decoration: line-through;
     }
     .legend-dot {
       display: inline-block;
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      margin-right: 4px;
-      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .graph-stats {
+      margin-left: auto;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* SPARQL Table */
+    #graph-container {
+      position: relative;
+      height: 580px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background-color: var(--graph-bg);
+      background-image:
+        radial-gradient(var(--graph-grid) 1px, transparent 1px);
+      background-size: 22px 22px;
+      overflow: hidden;
+    }
+    canvas#kg-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    canvas#kg-canvas:active { cursor: grabbing; }
+    .graph-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.25);
+      backdrop-filter: blur(2px);
+      color: var(--text);
+      z-index: 5;
+    }
+    .graph-overlay.visible { display: flex; }
+    .graph-overlay-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+    .graph-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--graph-label-bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    .node-tooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 6;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 11px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.78rem;
+      color: var(--text);
+      max-width: 260px;
+      display: none;
+    }
+    .node-inspector {
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    /* SPARQL Console */
+    .sparql-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 680px) {
+      .sparql-controls { grid-template-columns: 1fr; }
+    }
+    .sparql-desc-box {
+      padding: 9px 13px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .sparql-desc-box .ico { color: var(--accent); }
+    .code-editor-wrap {
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--code-bg);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .code-editor-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 13px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-family: var(--font-mono);
+    }
+    .editor-dots { display: inline-flex; gap: 5px; margin-right: 8px; }
+    .editor-dots i {
+      width: 9px; height: 9px; border-radius: 50%; display: inline-block;
+      background: #475569;
+    }
+    .editor-dots i:nth-child(1) { background: #ef4444; }
+    .editor-dots i:nth-child(2) { background: #f59e0b; }
+    .editor-dots i:nth-child(3) { background: #10b981; }
+    #sparql-editor {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      padding: 14px 16px;
+      resize: vertical;
+      min-height: 205px;
+    }
+    #sparql-editor:focus { box-shadow: none; background: transparent; }
+
+    .sparql-action-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sparql-action-left, .sparql-action-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .status-pill.ok {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .status-pill.err {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+    .status-pill.run {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
     table.sparql-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84rem;
-      margin-top: 10px;
+      font-size: 0.83rem;
+      margin: 0;
     }
     table.sparql-table th, table.sparql-table td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
       text-align: left;
+      vertical-align: top;
     }
     table.sparql-table th {
-      background: #f1f5f9;
+      position: sticky;
+      top: 0;
+      background: var(--surface-alt);
       font-weight: 700;
-      color: var(--text);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      z-index: 1;
     }
-    table.sparql-table tr:nth-child(even) td { background: #f8fafc; }
+    table.sparql-table tbody tr:last-child td { border-bottom: none; }
+    table.sparql-table tbody tr:nth-child(even) td { background: rgba(148, 163, 184, 0.045); }
+    table.sparql-table tbody tr:hover td { background: var(--primary-soft); }
+    .mono-cell { font-family: var(--font-mono); font-size: 0.79rem; }
 
+    /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 14px;
       margin-bottom: 20px;
     }
     .kpi {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px 18px 16px;
       box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition);
     }
-    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
-    .kpi .lbl { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .kpi:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: var(--kpi-color, var(--primary));
+    }
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .kpi .lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--kpi-color, var(--primary));
+      display: grid;
+      place-items: center;
+    }
+    .kpi .val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    /* Category Distribution Bars */
+    .cat-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px 20px;
+    }
+    .cat-bar-item { display: grid; gap: 5px; }
+    .cat-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .cat-bar-track {
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .vital-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .vital-badge.ok { background: var(--ok-soft); color: var(--ok-text); }
+    .vital-badge.warn { background: var(--warn-soft); color: var(--warn-text); }
+    .vital-badge.danger { background: var(--danger-soft); color: var(--danger-text); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive adjustments */
+    @media (max-width: 680px) {
+      .header-inner { padding: 12px 14px; }
+      .tabs-inner { padding: 0 12px; }
+      main { padding: 14px 12px 44px; }
+      .card { padding: 16px; }
+      .vitals-row { grid-template-columns: 1fr; }
+      #graph-container { height: 420px; }
+      .graph-stats { margin-left: 0; }
+      .brand p { display: none; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>MediOnto RCR — Système Hospitalier d'Aide au Diagnostic</h1>
-      <p>Ontologie Médicale OWL 2 DL des Maladies Respiratoires (inspirée de SNOMED CT) &amp; Raisonnement Sémantique</p>
-    </div>
-    <div class="header-badges" id="header-badges">
-      <span class="hbadge">OWL 2 DL</span>
-      <span class="hbadge">SNOMED CT</span>
-      <span class="hbadge">SPARQL 1.1</span>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="ico ico-lg" viewBox="0 0 24 24">
+            <path d="M12 4v6" />
+            <path d="M12 10c-2.8 0-6 2.2-6 6.2 0 2.6 1.4 3.8 3 3.8 1.5 0 2.4-1 3-2.5" />
+            <path d="M12 10c2.8 0 6 2.2 6 6.2 0 2.6-1.4 3.8-3 3.8-1.5 0-2.4-1-3-2.5" />
+            <circle cx="12" cy="3.5" r="1.3" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <h1>MediOnto <span>RCR</span></h1>
+          <p>Ontologie Médicale OWL 2 DL des Maladies Respiratoires · SNOMED CT &amp; Raisonnement Sémantique</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="header-badges" id="header-badges">
+          <span class="hbadge">OWL 2 DL</span>
+          <span class="hbadge">SNOMED CT</span>
+          <span class="hbadge">SPARQL 1.1</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" onclick="toggleTheme()" title="Basculer le thème clair / sombre" aria-label="Basculer le thème clair / sombre">
+          <svg class="ico icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="ico icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <nav class="tabs">
-    <button class="active" onclick="switchTab('tab-diag', this)">1. Diagnostic &amp; Triage Patient</button>
-    <button onclick="switchTab('tab-graph', this)">2. Explorateur de Graphe Ontologique</button>
-    <button onclick="switchTab('tab-sparql', this)">3. Console SPARQL</button>
-    <button onclick="switchTab('tab-metrics', this)">4. Métriques &amp; Cohorte Hospitalière</button>
+  <nav class="tabs" aria-label="Navigation principale">
+    <div class="tabs-inner">
+      <button class="active" type="button" onclick="switchTab('tab-diag', this)">
+        <span class="tab-num">1</span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Diagnostic &amp; Triage
+      </button>
+      <button type="button" onclick="switchTab('tab-graph', this)">
+        <span class="tab-num">2</span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 7.5 10.6 15.3M15.4 7.5l-2 7.8M9 6h6"/></svg>
+        Graphe Ontologique
+      </button>
+      <button type="button" onclick="switchTab('tab-sparql', this)">
+        <span class="tab-num">3</span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Console SPARQL
+      </button>
+      <button type="button" onclick="switchTab('tab-metrics', this)">
+        <span class="tab-num">4</span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg>
+        Métriques &amp; Cohorte
+      </button>
+    </div>
   </nav>
 
   <main>
     <!-- TAB 1: DIAGNOSTIC -->
     <section id="tab-diag" class="tab-panel active">
       <div class="grid-2">
-        <div class="card">
-          <h2>Dossier Clinique d'Entrée</h2>
-          <label class="field-label">Charger un cas hospitalier pré-enregistré (ABox OWL) :</label>
+        <div class="card sticky-col">
+          <div class="card-header">
+            <div>
+              <h2>
+                <svg class="ico" viewBox="0 0 24 24" style="color:var(--primary)"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+                Dossier Clinique
+              </h2>
+              <p class="card-subtitle">Chargez un cas ABox ou renseignez manuellement le patient.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" onclick="resetPatientForm()" title="Réinitialiser la sélection">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              Effacer
+            </button>
+          </div>
+
+          <label class="field-label" for="preset-patient">Cas hospitalier pré-enregistré (ABox OWL)</label>
           <select id="preset-patient" onchange="loadPresetPatient()">
-            <option value="">-- Saisie manuelle --</option>
+            <option value="">— Saisie manuelle —</option>
           </select>
 
-          <div style="margin-top: 10px;">
-            <label class="field-label">Nom / Identifiant du patient :</label>
-            <input type="text" id="pat-name" value="Patient Consultation" />
+          <div style="margin-top: 12px;">
+            <label class="field-label" for="pat-name">Nom / Identifiant du patient</label>
+            <input type="text" id="pat-name" value="Patient Consultation" placeholder="Ex. Karim Benali" />
           </div>
 
           <div class="vitals-row">
             <div>
-              <label class="field-label">Âge (ans)</label>
-              <input type="number" id="pat-age" value="45" min="0" max="120" />
+              <label class="field-label" for="pat-age">Âge</label>
+              <div class="unit-input">
+                <input type="number" id="pat-age" value="45" min="0" max="120" oninput="updateVitalHints()" />
+                <span class="unit-suffix">ans</span>
+              </div>
+              <div class="vital-hint" id="hint-age"></div>
             </div>
             <div>
-              <label class="field-label">Température (°C)</label>
-              <input type="number" id="pat-temp" value="38.9" step="0.1" min="34" max="43" />
+              <label class="field-label" for="pat-temp">Température</label>
+              <div class="unit-input">
+                <input type="number" id="pat-temp" value="38.9" step="0.1" min="34" max="43" oninput="updateVitalHints()" />
+                <span class="unit-suffix">°C</span>
+              </div>
+              <div class="vital-hint" id="hint-temp"></div>
             </div>
             <div>
-              <label class="field-label">SpO2 (%)</label>
-              <input type="number" id="pat-spo2" value="95" min="60" max="100" />
+              <label class="field-label" for="pat-spo2">SpO2</label>
+              <div class="unit-input">
+                <input type="number" id="pat-spo2" value="95" min="60" max="100" oninput="updateVitalHints()" />
+                <span class="unit-suffix">%</span>
+              </div>
+              <div class="vital-hint" id="hint-spo2"></div>
             </div>
           </div>
 
-          <h3>Symptômes observés (SNOMED Findings)</h3>
+          <div class="section-divider"></div>
+
+          <h3>
+            <span>Symptômes (SNOMED Findings)</span>
+            <span class="chip-count" id="sym-count">0</span>
+          </h3>
+          <div class="chip-toolbar">
+            <div class="search-box" style="flex:1;">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="sym-search" placeholder="Filtrer un symptôme..." oninput="filterChipGroup('symptom-chips', this.value)" />
+            </div>
+          </div>
           <div class="chip-group" id="symptom-chips"></div>
 
-          <h3>Facteurs de risque &amp; Allergies</h3>
+          <h3>
+            <span>Facteurs de risque &amp; Allergies</span>
+            <span class="chip-count risk" id="risk-count">0</span>
+          </h3>
+          <div class="chip-toolbar">
+            <div class="search-box" style="flex:1;">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="risk-search" placeholder="Filtrer un facteur de risque..." oninput="filterChipGroup('risk-chips', this.value)" />
+            </div>
+          </div>
           <div class="chip-group" id="risk-chips"></div>
 
-          <button class="btn btn-primary" onclick="runDiagnosis()">Lancer le Raisonnement Diagnostique</button>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-full" id="btn-diagnose" onclick="runDiagnosis()">
+              <svg class="ico" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+              Lancer le Raisonnement Diagnostique
+            </button>
+          </div>
         </div>
 
         <div>
           <div class="card" id="diag-results-card">
-            <h2>Résultats du Raisonnement Clinique</h2>
-            <p style="color: var(--muted); font-size: 0.9rem;">
-              Sélectionnez des symptômes ou un patient hospitalier à gauche puis cliquez sur <strong>Lancer le Raisonnement Diagnostique</strong>.
-            </p>
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <strong>Prêt pour l'analyse clinique</strong>
+              <p>Sélectionnez des symptômes ou un patient hospitalier à gauche puis lancez le raisonnement diagnostique.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -398,25 +1554,57 @@
     <!-- TAB 2: KNOWLEDGE GRAPH -->
     <section id="tab-graph" class="tab-panel">
       <div class="card">
-        <h2>
-          <span>Graphe Sémantique de l'Ontologie (Maladies, Symptômes, Organes, Médicaments, Pathogènes)</span>
-          <select id="graph-focus" style="width: 280px;" onchange="loadGraph()">
-            <option value="">Toutes les pathologies (Graphe complet)</option>
-          </select>
-        </h2>
-        <div class="graph-legend">
-          <span><span class="legend-dot" style="background:#ef4444"></span>Maladie</span>
-          <span><span class="legend-dot" style="background:#38bdf8"></span>Symptôme</span>
-          <span><span class="legend-dot" style="background:#10b981"></span>Médicament</span>
-          <span><span class="legend-dot" style="background:#f59e0b"></span>Organe (Anatomie)</span>
-          <span><span class="legend-dot" style="background:#a855f7"></span>Pathogène</span>
-          <span><span class="legend-dot" style="background:#ec4899"></span>Facteur de risque</span>
+        <div class="card-header">
+          <div>
+            <h2>
+              <svg class="ico" viewBox="0 0 24 24" style="color:var(--accent)"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 7.5 10.6 15.3M15.4 7.5l-2 7.8M9 6h6"/></svg>
+              Explorateur de Graphe Sémantique
+            </h2>
+            <p class="card-subtitle">Explorez les relations OWL : <code>hasSymptom</code>, <code>affects</code>, <code>causedBy</code>, <code>treatedBy</code>, <code>hasRiskFactor</code> et <code>partOf</code>.</p>
+          </div>
         </div>
+
+        <div class="graph-toolbar">
+          <div class="graph-toolbar-left">
+            <select id="graph-focus" style="width: 270px; max-width: 100%;" onchange="loadGraph()">
+              <option value="">Toutes les pathologies (Graphe complet)</option>
+            </select>
+            <div class="search-box" style="width: 220px; max-width: 100%;">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="graph-search" placeholder="Rechercher un nœud..." oninput="onGraphSearch(this.value)" />
+            </div>
+          </div>
+          <div class="graph-toolbar-right">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-rels" onclick="toggleRelationLabels()">
+              Labels relations : <span id="rels-state">Auto</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="zoomGraph(1.2)" title="Zoomer">+</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="zoomGraph(0.83)" title="Dézoomer">−</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetGraphView()" title="Recentrer la vue">Recentrer</button>
+          </div>
+        </div>
+
+        <div class="graph-legend" id="graph-legend">
+          <button type="button" class="legend-pill" data-cat="Disease" onclick="toggleGraphCategory('Disease', this)"><span class="legend-dot" style="background:#ef4444"></span>Maladie</button>
+          <button type="button" class="legend-pill" data-cat="Symptom" onclick="toggleGraphCategory('Symptom', this)"><span class="legend-dot" style="background:#0ea5e9"></span>Symptôme</button>
+          <button type="button" class="legend-pill" data-cat="Medication" onclick="toggleGraphCategory('Medication', this)"><span class="legend-dot" style="background:#10b981"></span>Médicament</button>
+          <button type="button" class="legend-pill" data-cat="AnatomicalStructure" onclick="toggleGraphCategory('AnatomicalStructure', this)"><span class="legend-dot" style="background:#f59e0b"></span>Organe</button>
+          <button type="button" class="legend-pill" data-cat="Pathogen" onclick="toggleGraphCategory('Pathogen', this)"><span class="legend-dot" style="background:#a855f7"></span>Pathogène</button>
+          <button type="button" class="legend-pill" data-cat="RiskFactor" onclick="toggleGraphCategory('RiskFactor', this)"><span class="legend-dot" style="background:#ec4899"></span>Facteur de risque</button>
+          <span class="graph-stats" id="graph-stats">—</span>
+        </div>
+
         <div id="graph-container">
           <canvas id="kg-canvas"></canvas>
+          <div class="graph-overlay" id="graph-loading">
+            <div class="graph-overlay-card"><span class="spinner"></span> Chargement du graphe ontologique...</div>
+          </div>
+          <div class="node-tooltip" id="node-tooltip"></div>
+          <div class="graph-hint">Glisser un nœud · Glisser le fond pour déplacer · Molette pour zoomer</div>
         </div>
-        <div id="graph-node-info" style="margin-top: 10px; font-size: 0.88rem; color: var(--muted);">
-          Cliquez ou survolez un nœud du graphe pour inspecter son IRI, son libellé et son code SNOMED CT.
+
+        <div id="graph-node-info" class="node-inspector">
+          <span>Cliquez ou survolez un nœud du graphe pour inspecter son identifiant, sa catégorie, son code SNOMED CT et ses relations.</span>
         </div>
       </div>
     </section>
@@ -424,37 +1612,162 @@
     <!-- TAB 3: SPARQL -->
     <section id="tab-sparql" class="tab-panel">
       <div class="card">
-        <h2>Console d'Interrogation SPARQL 1.1</h2>
-        <label class="field-label">Requêtes prédéfinies du projet hospitalier :</label>
-        <select id="sparql-presets" onchange="selectSparqlPreset()" style="margin-bottom: 10px;"></select>
-        <p id="sparql-desc" style="font-size: 0.84rem; color: var(--muted); margin-bottom: 8px;"></p>
-        <textarea id="sparql-editor" rows="9" style="font-family: Consolas, monospace; font-size: 0.84rem;"></textarea>
-        <div style="margin-top: 10px; display: flex; gap: 10px; align-items: center;">
-          <button class="btn btn-primary" style="width: auto; margin-top: 0;" onclick="runSparql()">Exécuter la requête SPARQL</button>
-          <span id="sparql-status" style="font-size: 0.85rem; color: var(--muted);"></span>
+        <div class="card-header">
+          <div>
+            <h2>
+              <svg class="ico" viewBox="0 0 24 24" style="color:var(--owl)"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Console d'Interrogation SPARQL 1.1
+            </h2>
+            <p class="card-subtitle">Interrogez directement le graphe RDF/OWL avec des requêtes prédéfinies ou personnalisées.</p>
+          </div>
         </div>
-        <div id="sparql-output" style="overflow-x: auto; margin-top: 12px;"></div>
+
+        <div class="sparql-controls">
+          <div>
+            <label class="field-label" for="sparql-presets">Requêtes prédéfinies du projet hospitalier</label>
+            <select id="sparql-presets" onchange="selectSparqlPreset()"></select>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectSparqlPreset()" title="Recharger la requête sélectionnée">Réinitialiser</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copySparqlQuery()" title="Copier la requête">Copier</button>
+          </div>
+        </div>
+
+        <div class="sparql-desc-box">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <p id="sparql-desc" style="margin:0;"></p>
+        </div>
+
+        <div class="code-editor-wrap">
+          <div class="code-editor-bar">
+            <span><span class="editor-dots"><i></i><i></i><i></i></span>query.rq · SPARQL 1.1</span>
+            <span>Raccourci : Ctrl + Entrée</span>
+          </div>
+          <textarea id="sparql-editor" rows="9" spellcheck="false" onkeydown="handleSparqlKeydown(event)"></textarea>
+        </div>
+
+        <div class="sparql-action-bar">
+          <div class="sparql-action-left">
+            <button type="button" class="btn btn-primary" id="btn-run-sparql" onclick="runSparql()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>
+              Exécuter la requête
+            </button>
+            <span id="sparql-status" class="status-pill">Prêt</span>
+          </div>
+          <div class="sparql-action-right">
+            <div class="search-box" style="width: 220px;">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="sparql-filter" placeholder="Filtrer les résultats..." oninput="filterSparqlTable(this.value)" />
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv" onclick="exportSparqlCsv()" disabled>Exporter CSV</button>
+          </div>
+        </div>
+
+        <div id="sparql-output" style="margin-top: 16px;">
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <strong>Aucune requête exécutée</strong>
+            <p>Choisissez une requête prédéfinie ci-dessus puis cliquez sur <strong>Exécuter la requête</strong> (ou appuyez sur <code>Ctrl+Entrée</code>).</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- TAB 4: METRICS & PATIENTS -->
     <section id="tab-metrics" class="tab-panel">
       <div class="kpi-grid" id="kpi-grid"></div>
+
       <div class="card">
-        <h2>Cohorte Hospitalière Modélisée (Instances ABox &amp; Triage OWL Automatique)</h2>
+        <div class="card-header">
+          <div>
+            <h2>
+              <svg class="ico" viewBox="0 0 24 24" style="color:var(--primary)"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg>
+              Répartition des Classes OWL par Catégorie
+            </h2>
+            <p class="card-subtitle">Couverture taxonomique issue de l'ontologie chargée (TBox).</p>
+          </div>
+        </div>
+        <div id="categories-breakdown" class="cat-bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>
+              <svg class="ico" viewBox="0 0 24 24" style="color:var(--accent)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Cohorte Hospitalière Modélisée (ABox &amp; Triage OWL)
+            </h2>
+            <p class="card-subtitle">Cliquez sur « Analyser » pour charger un patient dans le moteur de diagnostic.</p>
+          </div>
+        </div>
         <div id="cohort-table"></div>
       </div>
+
       <div class="card">
-        <h2>Raisonnement Méréologique (Propagation `affects o partOf -&gt; affects`)</h2>
+        <div class="card-header">
+          <div>
+            <h2>
+              <svg class="ico" viewBox="0 0 24 24" style="color:var(--owl)"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+              Raisonnement Méréologique (<code>affects o partOf -&gt; affects</code>)
+            </h2>
+            <p class="card-subtitle">Les organes inférés par transitivité anatomique sont mis en évidence en ambre.</p>
+          </div>
+          <div class="search-box" style="width: 240px;">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="diseases-search" placeholder="Rechercher une maladie..." oninput="filterDiseasesTable(this.value)" />
+          </div>
+        </div>
         <div id="diseases-table"></div>
       </div>
     </section>
   </main>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
     let APP_DATA = null;
+    let LAST_SPARQL_DATA = null;
     let selectedSymptoms = new Set(["HighFever", "ProductiveCough", "Dyspnea", "ChestPain"]);
     let selectedRisks = new Set(["Smoking"]);
+
+    /* Theme Management */
+    (function initTheme() {
+      const saved = localStorage.getItem("medionto-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("medionto-theme", next);
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatTraceLine(line) {
+      return escapeHtml(line).replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
 
     function switchTab(id, btn) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
@@ -466,9 +1779,84 @@
       }
     }
 
+    function updateChipCounts() {
+      const sc = document.getElementById("sym-count");
+      const rc = document.getElementById("risk-count");
+      if (sc) sc.textContent = `${selectedSymptoms.size} sélectionné${selectedSymptoms.size > 1 ? "s" : ""}`;
+      if (rc) rc.textContent = `${selectedRisks.size} sélectionné${selectedRisks.size > 1 ? "s" : ""}`;
+    }
+
+    function filterChipGroup(containerId, query) {
+      const q = (query || "").trim().toLowerCase();
+      document.querySelectorAll(`#${containerId} .chip`).forEach(el => {
+        const match = !q || el.textContent.toLowerCase().includes(q) || (el.dataset.name || "").toLowerCase().includes(q);
+        el.classList.toggle("filtered-out", !match);
+      });
+    }
+
+    function updateVitalHints() {
+      const age = Number(document.getElementById("pat-age").value);
+      const temp = Number(document.getElementById("pat-temp").value);
+      const spo2 = Number(document.getElementById("pat-spo2").value);
+
+      const hAge = document.getElementById("hint-age");
+      if (age >= 65) { hAge.textContent = "Terrain âgé"; hAge.className = "vital-hint warn"; }
+      else if (age > 0 && age <= 12) { hAge.textContent = "Pédiatrique"; hAge.className = "vital-hint warn"; }
+      else { hAge.textContent = ""; hAge.className = "vital-hint"; }
+
+      const hTemp = document.getElementById("hint-temp");
+      if (temp >= 39.0) { hTemp.textContent = "Forte fièvre"; hTemp.className = "vital-hint danger"; }
+      else if (temp >= 38.0) { hTemp.textContent = "Fièvre modérée"; hTemp.className = "vital-hint warn"; }
+      else if (temp > 0) { hTemp.textContent = "Normale"; hTemp.className = "vital-hint ok"; }
+      else { hTemp.textContent = ""; hTemp.className = "vital-hint"; }
+
+      const hSpo2 = document.getElementById("hint-spo2");
+      if (spo2 > 0 && spo2 <= 93) { hSpo2.textContent = "Hypoxémie critique"; hSpo2.className = "vital-hint danger"; }
+      else if (spo2 > 0 && spo2 <= 95) { hSpo2.textContent = "À surveiller"; hSpo2.className = "vital-hint warn"; }
+      else if (spo2 > 95) { hSpo2.textContent = "Satisfaisante"; hSpo2.className = "vital-hint ok"; }
+      else { hSpo2.textContent = ""; hSpo2.className = "vital-hint"; }
+    }
+
+    function resetPatientForm() {
+      document.getElementById("preset-patient").value = "";
+      document.getElementById("pat-name").value = "Patient Consultation";
+      document.getElementById("pat-age").value = "";
+      document.getElementById("pat-temp").value = "";
+      document.getElementById("pat-spo2").value = "";
+      document.getElementById("sym-search").value = "";
+      document.getElementById("risk-search").value = "";
+      selectedSymptoms.clear();
+      selectedRisks.clear();
+      document.querySelectorAll("#symptom-chips .chip, #risk-chips .chip").forEach(el => {
+        el.classList.remove("selected", "filtered-out");
+      });
+      updateChipCounts();
+      updateVitalHints();
+      document.getElementById("diag-results-card").innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">
+            <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <strong>Dossier réinitialisé</strong>
+          <p>Sélectionnez au moins un symptôme ou chargez un patient hospitalier pré-enregistré, puis lancez le raisonnement.</p>
+        </div>
+      `;
+    }
+
     async function initApp() {
-      const res = await fetch("/api/bootstrap");
-      APP_DATA = await res.json();
+      try {
+        const res = await fetch("/api/bootstrap");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        APP_DATA = await res.json();
+      } catch (err) {
+        document.getElementById("diag-results-card").innerHTML = `
+          <div class="empty-state" style="border-color:var(--danger-border); background:var(--danger-soft); color:var(--danger-text);">
+            <strong>Impossible de charger l'ontologie</strong>
+            <p>Erreur lors de l'appel à <code>/api/bootstrap</code> : ${escapeHtml(err.message)}</p>
+          </div>
+        `;
+        return;
+      }
 
       // Header badges
       const m = APP_DATA.metrics;
@@ -480,34 +1868,43 @@
 
       // Symptom chips
       const symContainer = document.getElementById("symptom-chips");
+      symContainer.innerHTML = "";
       APP_DATA.symptoms.forEach(s => {
         if (["UpperAirwaySymptom", "LowerAirwaySymptom", "SystemicSymptom"].includes(s.name)) return;
         const el = document.createElement("span");
         el.className = "chip" + (selectedSymptoms.has(s.name) ? " selected" : "");
         el.textContent = s.label_fr;
         el.dataset.name = s.name;
+        el.title = s.snomed_code ? `${s.name} · SNOMED CT: ${s.snomed_code}` : s.name;
         el.onclick = () => {
           if (selectedSymptoms.has(s.name)) selectedSymptoms.delete(s.name);
           else selectedSymptoms.add(s.name);
           el.classList.toggle("selected");
+          updateChipCounts();
         };
         symContainer.appendChild(el);
       });
 
       // Risk factor chips
       const rfContainer = document.getElementById("risk-chips");
+      rfContainer.innerHTML = "";
       APP_DATA.risk_factors.forEach(r => {
         const el = document.createElement("span");
         el.className = "chip risk" + (selectedRisks.has(r.name) ? " selected" : "");
         el.textContent = r.label_fr;
         el.dataset.name = r.name;
+        el.title = r.snomed_code ? `${r.name} · SNOMED CT: ${r.snomed_code}` : r.name;
         el.onclick = () => {
           if (selectedRisks.has(r.name)) selectedRisks.delete(r.name);
           else selectedRisks.add(r.name);
           el.classList.toggle("selected");
+          updateChipCounts();
         };
         rfContainer.appendChild(el);
       });
+
+      updateChipCounts();
+      updateVitalHints();
 
       // Preset patients
       const patSelect = document.getElementById("preset-patient");
@@ -523,7 +1920,7 @@
       APP_DATA.diseases.forEach(d => {
         const opt = document.createElement("option");
         opt.value = d.name;
-        opt.textContent = `${d.label_fr} (${d.snomed_code || ""})`;
+        opt.textContent = `${d.label_fr}${d.snomed_code ? ` (${d.snomed_code})` : ""}`;
         gf.appendChild(opt);
       });
 
@@ -568,10 +1965,27 @@
       document.querySelectorAll("#risk-chips .chip").forEach(el => {
         el.classList.toggle("selected", selectedRisks.has(el.dataset.name));
       });
+      updateChipCounts();
+      updateVitalHints();
       runDiagnosis();
     }
 
+    function analyzePatientFromCohort(idx) {
+      const sel = document.getElementById("preset-patient");
+      sel.value = String(idx);
+      const firstBtn = document.querySelector("nav.tabs button");
+      switchTab("tab-diag", firstBtn);
+      loadPresetPatient();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     async function runDiagnosis() {
+      const btn = document.getElementById("btn-diagnose");
+      const box = document.getElementById("diag-results-card");
+      const originalBtn = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> Raisonnement en cours...`;
+
       const payload = {
         patient_name: document.getElementById("pat-name").value,
         age: Number(document.getElementById("pat-age").value) || null,
@@ -580,273 +1994,801 @@
         symptoms: Array.from(selectedSymptoms),
         risk_factors: Array.from(selectedRisks),
       };
-      const res = await fetch("/api/diagnose", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      renderDiagnosis(data);
+
+      try {
+        const res = await fetch("/api/diagnose", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderDiagnosis(data);
+      } catch (err) {
+        box.innerHTML = `
+          <div class="empty-state" style="border-color:var(--danger-border); background:var(--danger-soft); color:var(--danger-text);">
+            <strong>Erreur lors du diagnostic</strong>
+            <p>${escapeHtml(err.message)}</p>
+          </div>
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalBtn;
+      }
     }
 
     function renderDiagnosis(d) {
       const box = document.getElementById("diag-results-card");
+      const triageIcon = d.triage_level === "URGENT"
+        ? `<svg class="ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>`
+        : d.triage_level === "MODÉRÉ"
+        ? `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>`
+        : `<svg class="ico" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+
       let html = `
-        <h2>Résultats du Raisonnement Clinique — ${d.patient_name}</h2>
-        <div class="triage-banner triage-${d.triage_level}">
-          <strong>Niveau de Triage : ${d.triage_level}</strong> — ${d.triage_reason}
-          <div style="margin-top:6px;">
-            ${d.inferred_triage_classes.map(c => `<span class="tag owl">OWL: ${c}</span>`).join("")}
+        <div class="card-header">
+          <div>
+            <h2>
+              <svg class="ico" viewBox="0 0 24 24" style="color:var(--primary)"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Résultats du Raisonnement — ${escapeHtml(d.patient_name)}
+            </h2>
+            <p class="card-subtitle">${d.differential_diagnoses.length} hypothèse(s) diagnostique(s) classée(s) par score sémantique OWL.</p>
+          </div>
+        </div>
+
+        <div class="triage-banner triage-${escapeHtml(d.triage_level)}">
+          <div class="triage-banner-icon">${triageIcon}</div>
+          <div class="triage-banner-body">
+            <div class="triage-title">
+              <span class="triage-pill">${escapeHtml(d.triage_level)}</span>
+              <span>${escapeHtml(d.triage_reason)}</span>
+            </div>
+            ${d.inferred_triage_classes.length ? `
+              <div class="tags-row" style="margin-top:8px;">
+                ${d.inferred_triage_classes.map(c => `<span class="tag owl">OWL : ${escapeHtml(c)}</span>`).join("")}
+              </div>` : ""}
           </div>
         </div>
       `;
 
       if (d.differential_diagnoses.length === 0) {
-        html += `<p>Aucune pathologie correspondante trouvée pour les symptômes sélectionnés.</p>`;
+        html += `
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <strong>Aucune pathologie correspondante</strong>
+            <p>Aucun profil clinique de l'ontologie ne correspond aux symptômes sélectionnés. Essayez d'ajouter un ou plusieurs symptômes.</p>
+          </div>
+        `;
       } else {
-        html += `<h3>Diagnostic Différentiel Classé</h3>`;
+        html += `<h3><span>Diagnostic Différentiel Classé</span></h3><div class="diag-list">`;
         d.differential_diagnoses.forEach((diag, idx) => {
           html += `
             <div class="diag-item ${idx === 0 ? "top" : ""}">
               <div class="diag-header">
-                <span class="diag-title">${idx + 1}. ${diag.label_fr}</span>
+                <div class="diag-title-wrap">
+                  <span class="diag-rank">${idx + 1}</span>
+                  <span class="diag-title">${escapeHtml(diag.label_fr)}</span>
+                  ${idx === 0 ? `<span class="top-badge">Hypothèse principale</span>` : ""}
+                </div>
                 <span class="score-pill">${diag.confidence}%</span>
               </div>
-              <div class="progress-bar"><div class="progress-fill" style="width:${diag.confidence}%"></div></div>
-              <div>
-                ${diag.snomed_code ? `<span class="tag snomed">SNOMED CT: ${diag.snomed_code}</span>` : ""}
-                ${diag.icd10_code ? `<span class="tag snomed">CIM-10: ${diag.icd10_code}</span>` : ""}
-                ${diag.inferred_types.map(t => `<span class="tag owl">${t}</span>`).join("")}
+              <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, Math.max(0, diag.confidence))}%"></div></div>
+              <div class="tags-row">
+                ${diag.snomed_code ? `<span class="tag snomed">SNOMED ${escapeHtml(diag.snomed_code)}</span>` : ""}
+                ${diag.icd10_code ? `<span class="tag snomed">CIM-10 ${escapeHtml(diag.icd10_code)}</span>` : ""}
+                ${diag.inferred_types.map(t => `<span class="tag owl">${escapeHtml(t)}</span>`).join("")}
               </div>
-              <div style="font-size:0.83rem; margin-top:6px;">
-                <strong>Symptômes concordants :</strong> ${diag.matched_symptoms_fr.join(", ")}<br/>
-                <strong>Organes atteints (via <code>partOf</code>) :</strong> ${diag.inferred_organs_fr.join(", ")}<br/>
-                ${diag.pathogens_fr.length ? `<strong>Agents pathogènes :</strong> ${diag.pathogens_fr.join(", ")}` : ""}
+              <div class="diag-meta-grid">
+                <div>
+                  <div class="diag-meta-label">Symptômes concordants</div>
+                  <div class="diag-meta-value">${diag.matched_symptoms_fr.length ? escapeHtml(diag.matched_symptoms_fr.join(", ")) : "—"}</div>
+                </div>
+                <div>
+                  <div class="diag-meta-label">Organes atteints (via partOf+)</div>
+                  <div class="diag-meta-value">${diag.inferred_organs_fr.length ? escapeHtml(diag.inferred_organs_fr.join(", ")) : "—"}</div>
+                </div>
+                ${diag.pathogens_fr.length ? `
+                  <div>
+                    <div class="diag-meta-label">Agents pathogènes</div>
+                    <div class="diag-meta-value">${escapeHtml(diag.pathogens_fr.join(", "))}</div>
+                  </div>` : ""}
               </div>
             </div>
           `;
         });
+        html += `</div>`;
       }
 
       if (d.stewardship_note) {
-        html += `<div class="triage-banner triage-MODÉRÉ" style="margin-top:10px;"><strong>Alerte Bon Usage :</strong> ${d.stewardship_note}</div>`;
+        html += `
+          <div class="triage-banner triage-MODÉRÉ" style="margin-top:16px;">
+            <div class="triage-banner-icon">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="triage-banner-body">
+              <strong>Alerte Bon Usage :</strong> ${escapeHtml(d.stewardship_note)}
+            </div>
+          </div>
+        `;
       }
 
-      html += `<h3>Recommandations Thérapeutiques &amp; Sécurité Médicamenteuse</h3><div>`;
-      d.recommended_medications.forEach(m => {
-        html += `<span class="tag med">✓ ${m.label_fr} (SNOMED ${m.snomed_code || "N/A"})</span>`;
-      });
-      d.contraindicated_medications.forEach(m => {
-        html += `<span class="tag danger">✕ ${m.label_fr} — ${m.reason}</span>`;
-      });
+      html += `<h3><span>Recommandations Thérapeutiques &amp; Sécurité Médicamenteuse</span></h3><div class="rx-grid">`;
+      if (d.recommended_medications.length) {
+        html += `
+          <div class="rx-box safe">
+            <div class="rx-box-title">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Traitements recommandés (${d.recommended_medications.length})
+            </div>
+            <div class="tags-row">
+              ${d.recommended_medications.map(m => `<span class="tag med">✓ ${escapeHtml(m.label_fr)} <span style="opacity:.7; font-family:var(--font-mono); font-size:0.71rem;">SNOMED ${escapeHtml(m.snomed_code || "N/A")}</span></span>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+      if (d.contraindicated_medications.length) {
+        html += `
+          <div class="rx-box blocked">
+            <div class="rx-box-title">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              Alertes de contre-indication (${d.contraindicated_medications.length})
+            </div>
+            <div class="tags-row">
+              ${d.contraindicated_medications.map(m => `<span class="tag danger">✕ ${escapeHtml(m.label_fr)} — ${escapeHtml(m.reason)}</span>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+      if (!d.recommended_medications.length && !d.contraindicated_medications.length) {
+        html += `<p style="font-size:0.83rem; color:var(--muted);">Aucune recommandation médicamenteuse générée pour cette sélection.</p>`;
+      }
       html += `</div>`;
 
-      html += `<h3>Trace Explicable du Moteur d'Inférence</h3><ul class="trace-list">`;
+      html += `<h3><span>Trace Explicable du Moteur d'Inférence</span></h3><ul class="trace-list">`;
       d.reasoning_trace.forEach(line => {
-        html += `<li>${line}</li>`;
+        html += `<li>${formatTraceLine(line)}</li>`;
       });
       html += `</ul>`;
 
       box.innerHTML = html;
     }
 
+    /* SPARQL Console */
     function selectSparqlPreset() {
       const idx = Number(document.getElementById("sparql-presets").value || 0);
       const q = APP_DATA.sparql_presets[idx];
+      if (!q) return;
       document.getElementById("sparql-desc").textContent = q.description;
       document.getElementById("sparql-editor").value = q.query;
+    }
+
+    function handleSparqlKeydown(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        runSparql();
+      }
+    }
+
+    async function copySparqlQuery() {
+      const q = document.getElementById("sparql-editor").value;
+      try {
+        await navigator.clipboard.writeText(q);
+        showToast("Requête SPARQL copiée");
+      } catch {
+        showToast("Impossible de copier automatiquement");
+      }
     }
 
     async function runSparql() {
       const query = document.getElementById("sparql-editor").value;
       const status = document.getElementById("sparql-status");
-      status.textContent = "Exécution...";
+      const btn = document.getElementById("btn-run-sparql");
+      const out = document.getElementById("sparql-output");
+      const csvBtn = document.getElementById("btn-export-csv");
+
+      status.className = "status-pill run";
+      status.innerHTML = `<span class="spinner" style="width:12px;height:12px;border-width:1.8px;"></span> Exécution...`;
+      btn.disabled = true;
       const t0 = performance.now();
-      const res = await fetch("/api/sparql", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query }),
-      });
-      const data = await res.json();
-      const dt = (performance.now() - t0).toFixed(1);
-      if (data.error) {
-        status.textContent = "Erreur SPARQL : " + data.error;
-        document.getElementById("sparql-output").innerHTML = "";
-        return;
+
+      try {
+        const res = await fetch("/api/sparql", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query }),
+        });
+        const data = await res.json();
+        const dt = (performance.now() - t0).toFixed(1);
+
+        if (data.error) {
+          LAST_SPARQL_DATA = null;
+          csvBtn.disabled = true;
+          status.className = "status-pill err";
+          status.textContent = `Erreur SPARQL (${dt} ms)`;
+          out.innerHTML = `
+            <div class="empty-state" style="border-color:var(--danger-border); background:var(--danger-soft); color:var(--danger-text);">
+              <strong>Erreur de syntaxe ou d'exécution SPARQL</strong>
+              <p class="mono-cell" style="max-width:100%; word-break:break-word;">${escapeHtml(data.error)}</p>
+            </div>
+          `;
+          return;
+        }
+
+        LAST_SPARQL_DATA = data;
+        csvBtn.disabled = data.count === 0;
+        status.className = "status-pill ok";
+        status.textContent = `${data.count} résultat${data.count > 1 ? "s" : ""} · ${dt} ms`;
+
+        if (data.count === 0) {
+          out.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <strong>Aucun résultat</strong>
+              <p>La requête s'est exécutée correctement mais ne retourne aucun triplet correspondant.</p>
+            </div>
+          `;
+          return;
+        }
+
+        renderSparqlTable(data, document.getElementById("sparql-filter").value);
+      } catch (err) {
+        status.className = "status-pill err";
+        status.textContent = "Erreur réseau";
+        out.innerHTML = `<div class="empty-state"><strong>Erreur de connexion</strong><p>${escapeHtml(err.message)}</p></div>`;
+      } finally {
+        btn.disabled = false;
       }
-      status.textContent = `${data.count} résultat(s) en ${dt} ms`;
-      if (data.count === 0) {
-        document.getElementById("sparql-output").innerHTML = "<p>Aucun résultat.</p>";
-        return;
-      }
-      let html = `<table class="sparql-table"><thead><tr>${data.variables.map(v => `<th>?${v}</th>`).join("")}</tr></thead><tbody>`;
-      data.rows.forEach(r => {
-        html += `<tr>${data.variables.map(v => `<td>${r[v] ?? ""}</td>`).join("")}</tr>`;
-      });
-      html += `</tbody></table>`;
-      document.getElementById("sparql-output").innerHTML = html;
     }
 
-    function renderMetricsTab() {
-      const m = APP_DATA.metrics;
-      const kpis = [
-        { val: m.total_triples, lbl: "Triplets RDF" },
-        { val: m.total_classes, lbl: "Classes OWL" },
-        { val: m.total_object_properties, lbl: "Object Properties" },
-        { val: m.total_individuals, lbl: "Individus (ABox)" },
-        { val: m.snomed_mapped_concepts, lbl: "Concepts SNOMED CT" },
-        { val: m.diseases_count, lbl: "Maladies Modélisées" },
-      ];
-      document.getElementById("kpi-grid").innerHTML = kpis.map(k => `
-        <div class="kpi"><div class="val">${k.val}</div><div class="lbl">${k.lbl}</div></div>
-      `).join("");
-
-      let patHtml = `<table class="sparql-table"><thead><tr><th>Patient</th><th>Âge</th><th>Temp.</th><th>SpO2</th><th>Symptômes</th><th>Classes OWL Inférées</th></tr></thead><tbody>`;
-      APP_DATA.patients.forEach(p => {
-        patHtml += `<tr>
-          <td><strong>${p.name}</strong></td>
-          <td>${p.age} ans</td>
-          <td>${p.temperature}°C</td>
-          <td>${p.spo2}%</td>
-          <td>${p.symptoms.join(", ")}</td>
-          <td>${p.inferred_triage_classes.map(c => `<span class="tag owl">${c}</span>`).join(" ")}</td>
-        </tr>`;
-      });
-      patHtml += `</tbody></table>`;
-      document.getElementById("cohort-table").innerHTML = patHtml;
-
-      let disHtml = `<table class="sparql-table"><thead><tr><th>Maladie</th><th>SNOMED CT</th><th>Organes directs</th><th>Organes inférés (partOf+)</th><th>Types OWL inférés</th></tr></thead><tbody>`;
-      APP_DATA.diseases.forEach(d => {
-        disHtml += `<tr>
-          <td><strong>${d.label_fr}</strong></td>
-          <td><span class="tag snomed">${d.snomed_code || "-"}</span></td>
-          <td>${d.direct_organs.join(", ")}</td>
-          <td>${d.inferred_organs.join(", ")}</td>
-          <td>${d.inferred_types.map(t => `<span class="tag owl">${t}</span>`).join(" ")}</td>
-        </tr>`;
-      });
-      disHtml += `</tbody></table>`;
-      document.getElementById("diseases-table").innerHTML = disHtml;
+    function formatSparqlCell(raw) {
+      const val = String(raw ?? "");
+      if (!val) return `<span style="color:var(--muted)">—</span>`;
+      if (/^:[A-Za-z0-9_]+$/.test(val)) {
+        return `<span class="tag iri">${escapeHtml(val)}</span>`;
+      }
+      if (/^[0-9]{5,}$/.test(val) || /^[A-Z][0-9]{2}(\.[0-9]+)?$/.test(val)) {
+        return `<span class="tag snomed">${escapeHtml(val)}</span>`;
+      }
+      return escapeHtml(val);
     }
 
-    // Simple Force-Directed Canvas Knowledge Graph
+    function renderSparqlTable(data, filterText) {
+      const out = document.getElementById("sparql-output");
+      const q = (filterText || "").trim().toLowerCase();
+      const rows = q
+        ? data.rows.filter(r => data.variables.some(v => String(r[v] ?? "").toLowerCase().includes(q)))
+        : data.rows;
+
+      if (rows.length === 0) {
+        out.innerHTML = `
+          <div class="empty-state">
+            <strong>Aucun résultat pour ce filtre</strong>
+            <p>Aucune ligne ne correspond à « ${escapeHtml(filterText)} ».</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = `<div class="table-wrap"><table class="sparql-table"><thead><tr>`;
+      html += data.variables.map(v => `<th>?${escapeHtml(v)}</th>`).join("");
+      html += `</tr></thead><tbody>`;
+      rows.forEach(r => {
+        html += `<tr>${data.variables.map(v => `<td>${formatSparqlCell(r[v])}</td>`).join("")}</tr>`;
+      });
+      html += `</tbody></table></div>`;
+      out.innerHTML = html;
+    }
+
+    function filterSparqlTable(text) {
+      if (!LAST_SPARQL_DATA || LAST_SPARQL_DATA.count === 0) return;
+      renderSparqlTable(LAST_SPARQL_DATA, text);
+    }
+
+    function exportSparqlCsv() {
+      if (!LAST_SPARQL_DATA || !LAST_SPARQL_DATA.rows.length) return;
+      const vars = LAST_SPARQL_DATA.variables;
+      const esc = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
+      const lines = [vars.map(esc).join(",")];
+      LAST_SPARQL_DATA.rows.forEach(r => {
+        lines.push(vars.map(v => esc(r[v])).join(","));
+      });
+      const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "medionto_sparql_results.csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Export CSV téléchargé");
+    }
+
+    /* Metrics & Cohort Tab */
+    const CATEGORY_LABELS = {
+      Disease: "Maladies",
+      Symptom: "Symptômes",
+      Medication: "Médicaments",
+      AnatomicalStructure: "Structures Anatomiques",
+      Pathogen: "Agents Pathogènes",
+      RiskFactor: "Facteurs de Risque",
+      Patient: "Contexte Hospitalier / Patients",
+    };
     const CAT_COLORS = {
       Disease: "#ef4444",
-      Symptom: "#38bdf8",
+      Symptom: "#0ea5e9",
       Medication: "#10b981",
       AnatomicalStructure: "#f59e0b",
       Pathogen: "#a855f7",
       RiskFactor: "#ec4899",
+      Patient: "#64748b",
     };
 
+    function renderMetricsTab() {
+      const m = APP_DATA.metrics;
+      const kpis = [
+        { val: m.total_triples, lbl: "Triplets RDF", color: "var(--primary)", icon: `<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 7.5l7 7"/>` },
+        { val: m.total_classes, lbl: "Classes OWL", color: "var(--accent)", icon: `<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/>` },
+        { val: m.total_object_properties, lbl: "Object Properties", color: "var(--owl)", icon: `<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>` },
+        { val: m.total_individuals, lbl: "Individus (ABox)", color: "#ec4899", icon: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>` },
+        { val: m.snomed_mapped_concepts, lbl: "Concepts SNOMED CT", color: "#059669", icon: `<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>` },
+        { val: m.diseases_count, lbl: "Maladies Modélisées", color: "#ef4444", icon: `<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>` },
+      ];
+      document.getElementById("kpi-grid").innerHTML = kpis.map(k => `
+        <div class="kpi" style="--kpi-color:${k.color}">
+          <div class="kpi-top">
+            <div class="lbl">${k.lbl}</div>
+            <div class="kpi-icon"><svg class="ico ico-sm" viewBox="0 0 24 24">${k.icon}</svg></div>
+          </div>
+          <div class="val">${k.val}</div>
+        </div>
+      `).join("");
+
+      // Category breakdown bars
+      const catEl = document.getElementById("categories-breakdown");
+      if (m.categories && Object.keys(m.categories).length) {
+        const entries = Object.entries(m.categories).sort((a, b) => b[1] - a[1]);
+        const maxVal = Math.max(...entries.map(e => e[1]), 1);
+        catEl.innerHTML = entries.map(([cat, count]) => `
+          <div class="cat-bar-item">
+            <div class="cat-bar-head">
+              <span><span class="legend-dot" style="background:${CAT_COLORS[cat] || "#64748b"}; margin-right:6px;"></span>${escapeHtml(CATEGORY_LABELS[cat] || cat)}</span>
+              <span style="font-variant-numeric:tabular-nums; color:var(--text);">${count}</span>
+            </div>
+            <div class="cat-bar-track">
+              <div class="cat-bar-fill" style="width:${Math.round((count / maxVal) * 100)}%; background:${CAT_COLORS[cat] || "#64748b"};"></div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Cohort table
+      let patHtml = `<div class="table-wrap"><table class="sparql-table"><thead><tr><th>Patient</th><th>Âge</th><th>Temp.</th><th>SpO2</th><th>Symptômes</th><th>Classes OWL Inférées</th><th>Action</th></tr></thead><tbody>`;
+      APP_DATA.patients.forEach((p, idx) => {
+        const tempCls = p.temperature >= 39 ? "danger" : p.temperature >= 38 ? "warn" : "ok";
+        const spo2Cls = p.spo2 <= 93 ? "danger" : p.spo2 <= 95 ? "warn" : "ok";
+        patHtml += `<tr>
+          <td><strong>${escapeHtml(p.name)}</strong></td>
+          <td style="white-space:nowrap;">${p.age} ans</td>
+          <td><span class="vital-badge ${tempCls}">${p.temperature}°C</span></td>
+          <td><span class="vital-badge ${spo2Cls}">${p.spo2}%</span></td>
+          <td><div class="tags-row">${p.symptoms.map(s => `<span class="tag">${escapeHtml(s)}</span>`).join("")}</div></td>
+          <td><div class="tags-row">${p.inferred_triage_classes.map(c => `<span class="tag owl">${escapeHtml(c)}</span>`).join("")}</div></td>
+          <td><button type="button" class="btn btn-secondary btn-sm" onclick="analyzePatientFromCohort(${idx})">Analyser</button></td>
+        </tr>`;
+      });
+      patHtml += `</tbody></table></div>`;
+      document.getElementById("cohort-table").innerHTML = patHtml;
+
+      renderDiseasesTable(APP_DATA.diseases);
+    }
+
+    function renderDiseasesTable(diseases) {
+      if (!diseases.length) {
+        document.getElementById("diseases-table").innerHTML = `
+          <div class="empty-state"><strong>Aucune maladie trouvée</strong><p>Essayez un autre mot-clé ou code SNOMED CT.</p></div>
+        `;
+        return;
+      }
+      let disHtml = `<div class="table-wrap"><table class="sparql-table"><thead><tr><th>Maladie</th><th>SNOMED CT</th><th>Organes directs</th><th>Organes inférés (partOf+)</th><th>Types OWL inférés</th></tr></thead><tbody>`;
+      diseases.forEach(d => {
+        const directSet = new Set(d.direct_organs);
+        disHtml += `<tr>
+          <td><strong>${escapeHtml(d.label_fr)}</strong></td>
+          <td><span class="tag snomed">${escapeHtml(d.snomed_code || "—")}</span></td>
+          <td><div class="tags-row">${d.direct_organs.map(o => `<span class="tag">${escapeHtml(o)}</span>`).join("")}</div></td>
+          <td><div class="tags-row">${d.inferred_organs.map(o => `<span class="tag ${directSet.has(o) ? "" : "inferred-organ"}">${directSet.has(o) ? "" : "↳ "}${escapeHtml(o)}</span>`).join("")}</div></td>
+          <td><div class="tags-row">${d.inferred_types.map(t => `<span class="tag owl">${escapeHtml(t)}</span>`).join("")}</div></td>
+        </tr>`;
+      });
+      disHtml += `</tbody></table></div>`;
+      document.getElementById("diseases-table").innerHTML = disHtml;
+    }
+
+    function filterDiseasesTable(query) {
+      if (!APP_DATA) return;
+      const q = (query || "").trim().toLowerCase();
+      const filtered = !q
+        ? APP_DATA.diseases
+        : APP_DATA.diseases.filter(d =>
+            d.label_fr.toLowerCase().includes(q) ||
+            d.name.toLowerCase().includes(q) ||
+            (d.snomed_code || "").toLowerCase().includes(q) ||
+            d.inferred_organs.some(o => o.toLowerCase().includes(q)) ||
+            d.inferred_types.some(t => t.toLowerCase().includes(q))
+          );
+      renderDiseasesTable(filtered);
+    }
+
+    /* Interactive Force-Directed Knowledge Graph */
     let kgAnim = null;
+    let kgState = {
+      nodes: [],
+      edges: [],
+      nodeMap: {},
+      hiddenCats: new Set(),
+      search: "",
+      relMode: "auto", // auto | always | never
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      hoverNode: null,
+      selectedNode: null,
+    };
+
+    function toggleGraphCategory(cat, btn) {
+      if (kgState.hiddenCats.has(cat)) {
+        kgState.hiddenCats.delete(cat);
+        btn.classList.remove("off");
+      } else {
+        kgState.hiddenCats.add(cat);
+        btn.classList.add("off");
+      }
+      updateGraphStats();
+    }
+
+    function onGraphSearch(val) {
+      kgState.search = (val || "").trim().toLowerCase();
+    }
+
+    function toggleRelationLabels() {
+      const order = ["auto", "always", "never"];
+      const labels = { auto: "Auto", always: "Affichés", never: "Masqués" };
+      const idx = (order.indexOf(kgState.relMode) + 1) % order.length;
+      kgState.relMode = order[idx];
+      document.getElementById("rels-state").textContent = labels[kgState.relMode];
+    }
+
+    function zoomGraph(factor) {
+      kgState.zoom = Math.max(0.35, Math.min(3.2, kgState.zoom * factor));
+    }
+
+    function resetGraphView() {
+      kgState.zoom = 1;
+      kgState.panX = 0;
+      kgState.panY = 0;
+    }
+
+    function updateGraphStats() {
+      const visNodes = kgState.nodes.filter(n => !kgState.hiddenCats.has(n.category));
+      const visIds = new Set(visNodes.map(n => n.id));
+      const visEdges = kgState.edges.filter(e => visIds.has(e.source) && visIds.has(e.target));
+      document.getElementById("graph-stats").textContent = `${visNodes.length} nœuds · ${visEdges.length} relations`;
+    }
+
+    function inspectGraphNode(n) {
+      const info = document.getElementById("graph-node-info");
+      if (!n) {
+        info.innerHTML = `<span>Cliquez ou survolez un nœud du graphe pour inspecter son identifiant, sa catégorie, son code SNOMED CT et ses relations.</span>`;
+        return;
+      }
+      const connected = kgState.edges.filter(e => e.source === n.id || e.target === n.id);
+      const relSummary = {};
+      connected.forEach(e => {
+        const key = e.relation || "related";
+        relSummary[key] = (relSummary[key] || 0) + 1;
+      });
+      const color = CAT_COLORS[n.category] || "#64748b";
+      info.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:9px;">
+          <span class="legend-dot" style="background:${color}; width:12px; height:12px;"></span>
+          <strong style="color:var(--text); font-size:0.94rem;">${escapeHtml(n.label)}</strong>
+          <span class="tag iri">:${escapeHtml(n.id)}</span>
+          <span class="tag">${escapeHtml(CATEGORY_LABELS[n.category] || n.category)}</span>
+          ${n.snomed_code ? `<span class="tag snomed">SNOMED ${escapeHtml(n.snomed_code)}</span>` : ""}
+          ${n.icd10_code ? `<span class="tag snomed">CIM-10 ${escapeHtml(n.icd10_code)}</span>` : ""}
+        </div>
+        <div class="tags-row">
+          ${Object.entries(relSummary).map(([rel, cnt]) => `<span class="tag owl">${escapeHtml(rel)} ×${cnt}</span>`).join("")}
+        </div>
+      `;
+    }
+
     async function loadGraph() {
       const focus = document.getElementById("graph-focus").value;
-      const res = await fetch("/api/graph" + (focus ? `?disease=${encodeURIComponent(focus)}` : ""));
-      const data = await res.json();
-      renderGraphCanvas(data.nodes, data.edges);
+      const overlay = document.getElementById("graph-loading");
+      overlay.classList.add("visible");
+      try {
+        const res = await fetch("/api/graph" + (focus ? `?disease=${encodeURIComponent(focus)}` : ""));
+        const data = await res.json();
+        renderGraphCanvas(data.nodes, data.edges);
+      } catch (err) {
+        document.getElementById("graph-node-info").innerHTML = `<span style="color:var(--danger-text)">Erreur lors du chargement du graphe : ${escapeHtml(err.message)}</span>`;
+      } finally {
+        overlay.classList.remove("visible");
+      }
     }
 
     function renderGraphCanvas(nodes, edges) {
       if (kgAnim) cancelAnimationFrame(kgAnim);
       const canvas = document.getElementById("kg-canvas");
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
+      const container = canvas.parentElement;
+      const rect = container.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, rect.width);
+      const h = Math.max(300, rect.height);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
       const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const nodeMap = {};
       nodes.forEach((n, i) => {
-        const angle = (i / nodes.length) * Math.PI * 2;
-        const r = Math.min(canvas.width, canvas.height) * 0.34;
-        n.x = canvas.width / 2 + Math.cos(angle) * r + (Math.random() - 0.5) * 30;
-        n.y = canvas.height / 2 + Math.sin(angle) * r + (Math.random() - 0.5) * 30;
+        const angle = (i / Math.max(1, nodes.length)) * Math.PI * 2;
+        const r = Math.min(w, h) * (nodes.length < 25 ? 0.31 : 0.38);
+        n.x = w / 2 + Math.cos(angle) * r + (Math.random() - 0.5) * 28;
+        n.y = h / 2 + Math.sin(angle) * r + (Math.random() - 0.5) * 28;
         n.vx = 0; n.vy = 0;
         nodeMap[n.id] = n;
       });
 
+      kgState.nodes = nodes;
+      kgState.edges = edges;
+      kgState.nodeMap = nodeMap;
+      kgState.zoom = nodes.length < 25 ? 1.05 : 0.92;
+      kgState.panX = 0;
+      kgState.panY = 0;
+      kgState.hoverNode = null;
+      kgState.selectedNode = null;
+      updateGraphStats();
+
+      const tooltip = document.getElementById("node-tooltip");
+
+      function screenToWorld(sx, sy) {
+        return {
+          x: (sx - w / 2 - kgState.panX) / kgState.zoom + w / 2,
+          y: (sy - h / 2 - kgState.panY) / kgState.zoom + h / 2,
+        };
+      }
+
+      function findNodeAt(sx, sy) {
+        const pt = screenToWorld(sx, sy);
+        for (let i = nodes.length - 1; i >= 0; i--) {
+          const n = nodes[i];
+          if (kgState.hiddenCats.has(n.category)) continue;
+          const rad = (n.category === "Disease" ? 13 : 9) + 5;
+          if (Math.hypot(n.x - pt.x, n.y - pt.y) <= rad) return n;
+        }
+        return null;
+      }
+
       let dragNode = null;
+      let isPanning = false;
+      let lastX = 0, lastY = 0;
+
       canvas.onmousedown = e => {
         const br = canvas.getBoundingClientRect();
         const mx = e.clientX - br.left, my = e.clientY - br.top;
-        dragNode = nodes.find(n => Math.hypot(n.x - mx, n.y - my) < 16) || null;
-        if (dragNode) {
-          document.getElementById("graph-node-info").innerHTML =
-            `<strong>${dragNode.label}</strong> (${dragNode.id}) — Catégorie : <code>${dragNode.category}</code> | SNOMED CT : <code>${dragNode.snomed_code || "N/A"}</code>`;
+        lastX = mx; lastY = my;
+        const hit = findNodeAt(mx, my);
+        if (hit) {
+          dragNode = hit;
+          kgState.selectedNode = hit;
+          inspectGraphNode(hit);
+        } else {
+          isPanning = true;
+          kgState.selectedNode = null;
         }
       };
+
       canvas.onmousemove = e => {
-        if (!dragNode) return;
         const br = canvas.getBoundingClientRect();
-        dragNode.x = e.clientX - br.left;
-        dragNode.y = e.clientY - br.top;
+        const mx = e.clientX - br.left, my = e.clientY - br.top;
+        if (dragNode) {
+          const pt = screenToWorld(mx, my);
+          dragNode.x = pt.x;
+          dragNode.y = pt.y;
+          dragNode.vx = 0;
+          dragNode.vy = 0;
+          tooltip.style.display = "none";
+          return;
+        }
+        if (isPanning) {
+          kgState.panX += mx - lastX;
+          kgState.panY += my - lastY;
+          lastX = mx; lastY = my;
+          tooltip.style.display = "none";
+          return;
+        }
+        const hit = findNodeAt(mx, my);
+        kgState.hoverNode = hit;
+        canvas.style.cursor = hit ? "pointer" : "grab";
+        if (hit) {
+          tooltip.style.display = "block";
+          tooltip.style.left = Math.min(w - 220, mx + 14) + "px";
+          tooltip.style.top = Math.max(8, my - 10) + "px";
+          tooltip.innerHTML = `
+            <strong>${escapeHtml(hit.label)}</strong><br/>
+            <span style="color:var(--muted)">${escapeHtml(CATEGORY_LABELS[hit.category] || hit.category)}${hit.snomed_code ? ` · SNOMED ${escapeHtml(hit.snomed_code)}` : ""}</span>
+          `;
+        } else {
+          tooltip.style.display = "none";
+        }
       };
-      canvas.onmouseup = () => { dragNode = null; };
+
+      window.onmouseup = () => {
+        dragNode = null;
+        isPanning = false;
+      };
+      canvas.onmouseleave = () => {
+        kgState.hoverNode = null;
+        tooltip.style.display = "none";
+      };
+
+      canvas.onwheel = e => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.91;
+        zoomGraph(factor);
+      };
+
+      function getStyleVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+
+      const targetDist = nodes.length < 25 ? 128 : 108;
+      const repDist = nodes.length < 25 ? 185 : 148;
 
       function tick() {
-        // Repulsion
+        const activeFocus = kgState.hoverNode || kgState.selectedNode;
+        const neighborSet = new Set();
+        if (activeFocus) {
+          neighborSet.add(activeFocus.id);
+          edges.forEach(e => {
+            if (e.source === activeFocus.id) neighborSet.add(e.target);
+            if (e.target === activeFocus.id) neighborSet.add(e.source);
+          });
+        }
+
+        // Physics (skip hidden nodes)
         for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          if (kgState.hiddenCats.has(a.category)) continue;
           for (let j = i + 1; j < nodes.length; j++) {
-            const a = nodes[i], b = nodes[j];
-            let dx = b.x - a.x, dy = b.y - a.y;
-            let dist = Math.hypot(dx, dy) || 1;
-            if (dist < 140) {
-              const f = (140 - dist) * 0.015;
+            const b = nodes[j];
+            if (kgState.hiddenCats.has(b.category)) continue;
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            if (dist < repDist) {
+              const f = (repDist - dist) * 0.017;
               const fx = (dx / dist) * f, fy = (dy / dist) * f;
               a.vx -= fx; a.vy -= fy;
               b.vx += fx; b.vy += fy;
             }
           }
         }
-        // Attraction along edges
         edges.forEach(e => {
           const s = nodeMap[e.source], t = nodeMap[e.target];
-          if (!s || !t) return;
+          if (!s || !t || kgState.hiddenCats.has(s.category) || kgState.hiddenCats.has(t.category)) return;
           const dx = t.x - s.x, dy = t.y - s.y;
           const dist = Math.hypot(dx, dy) || 1;
-          const f = (dist - 105) * 0.008;
+          const f = (dist - targetDist) * 0.0085;
           const fx = (dx / dist) * f, fy = (dy / dist) * f;
           s.vx += fx; s.vy += fy;
           t.vx -= fx; t.vy -= fy;
         });
-        // Center gravity & damping
         nodes.forEach(n => {
-          if (n === dragNode) return;
-          n.vx += (canvas.width / 2 - n.x) * 0.002;
-          n.vy += (canvas.height / 2 - n.y) * 0.002;
-          n.vx *= 0.86; n.vy *= 0.86;
-          n.x = Math.max(30, Math.min(canvas.width - 30, n.x + n.vx));
-          n.y = Math.max(25, Math.min(canvas.height - 25, n.y + n.vy));
+          if (n === dragNode || kgState.hiddenCats.has(n.category)) return;
+          n.vx += (w / 2 - n.x) * 0.0022;
+          n.vy += (h / 2 - n.y) * 0.0022;
+          n.vx *= 0.85; n.vy *= 0.85;
+          n.x += n.vx;
+          n.y += n.vy;
         });
 
-        // Draw
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.lineWidth = 1;
+        // Theme-adaptive colors
+        const edgeCol = getStyleVar("--graph-edge") || "rgba(100,116,139,0.4)";
+        const labelCol = getStyleVar("--graph-label") || "#0f172a";
+        const labelBg = getStyleVar("--graph-label-bg") || "rgba(255,255,255,0.85)";
+        const surfaceCol = getStyleVar("--surface") || "#ffffff";
+        const primaryCol = getStyleVar("--primary") || "#0f766e";
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        ctx.translate(w / 2 + kgState.panX, h / 2 + kgState.panY);
+        ctx.scale(kgState.zoom, kgState.zoom);
+        ctx.translate(-w / 2, -h / 2);
+
+        // Draw edges
+        const showRelAuto = activeFocus !== null || nodes.length <= 24;
+        const showRels = kgState.relMode === "always" || (kgState.relMode === "auto" && showRelAuto);
+
         edges.forEach(e => {
           const s = nodeMap[e.source], t = nodeMap[e.target];
-          if (!s || !t) return;
-          ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+          if (!s || !t || kgState.hiddenCats.has(s.category) || kgState.hiddenCats.has(t.category)) return;
+          const isLinked = activeFocus && (e.source === activeFocus.id || e.target === activeFocus.id);
+          const alpha = activeFocus ? (isLinked ? 0.95 : 0.1) : 0.72;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.lineWidth = isLinked ? 2.1 : 1.1;
+          ctx.strokeStyle = isLinked ? primaryCol : edgeCol;
           ctx.beginPath();
           ctx.moveTo(s.x, s.y);
           ctx.lineTo(t.x, t.y);
           ctx.stroke();
+
+          if (showRels && e.relation && (!activeFocus || isLinked)) {
+            const mx = (s.x + t.x) / 2, my = (s.y + t.y) / 2;
+            ctx.font = "600 9px Segoe UI, sans-serif";
+            const tw = ctx.measureText(e.relation).width;
+            ctx.fillStyle = labelBg;
+            ctx.fillRect(mx - tw / 2 - 3, my - 6, tw + 6, 12);
+            ctx.fillStyle = isLinked ? primaryCol : labelCol;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(e.relation, mx, my);
+          }
+          ctx.restore();
         });
 
+        // Draw nodes
+        const sq = kgState.search;
         nodes.forEach(n => {
-          const radius = n.category === "Disease" ? 13 : 9;
-          ctx.fillStyle = CAT_COLORS[n.category] || "#94a3b8";
+          if (kgState.hiddenCats.has(n.category)) return;
+          const isSearchMatch = sq && (n.label.toLowerCase().includes(sq) || n.id.toLowerCase().includes(sq) || (n.snomed_code || "").includes(sq));
+          const isFocused = activeFocus && n.id === activeFocus.id;
+          const isNeighbor = activeFocus && neighborSet.has(n.id);
+          const dimmed = (activeFocus && !isNeighbor) || (sq && !isSearchMatch);
+          const baseRadius = n.category === "Disease" ? 13 : 9;
+          const radius = isFocused || isSearchMatch ? baseRadius + 3 : baseRadius;
+
+          ctx.save();
+          ctx.globalAlpha = dimmed ? 0.2 : 1;
+
+          if (isFocused || isSearchMatch) {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, radius + 5, 0, Math.PI * 2);
+            ctx.fillStyle = isSearchMatch ? "rgba(245, 158, 11, 0.28)" : "rgba(15, 118, 110, 0.24)";
+            ctx.fill();
+          }
+
+          ctx.fillStyle = CAT_COLORS[n.category] || "#64748b";
           ctx.beginPath();
           ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = "#0f172a";
-          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = surfaceCol;
+          ctx.lineWidth = isFocused || isSearchMatch ? 2.5 : 1.75;
           ctx.stroke();
 
-          ctx.fillStyle = "#e2e8f0";
-          ctx.font = n.category === "Disease" ? "bold 11px Segoe UI" : "10px Segoe UI";
-          ctx.fillText(n.label, n.x + radius + 4, n.y + 3);
+          ctx.font = (n.category === "Disease" || isFocused || isSearchMatch)
+            ? "700 11px Segoe UI, system-ui, sans-serif"
+            : "500 10px Segoe UI, system-ui, sans-serif";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          const tx = n.x + radius + 5;
+          const ty = n.y;
+          if (!dimmed) {
+            const tw = ctx.measureText(n.label).width;
+            ctx.fillStyle = labelBg;
+            ctx.fillRect(tx - 2, ty - 7, tw + 4, 14);
+          }
+          ctx.fillStyle = labelCol;
+          ctx.fillText(n.label, tx, ty);
+          ctx.restore();
         });
 
+        ctx.restore();
         kgAnim = requestAnimationFrame(tick);
       }
       tick();
