@@ -111,45 +111,50 @@ def build_html(om: OntologyManager, metrics: dict, summary: dict) -> str:
         for a, b, c, d in tbox_rows
     )
 
+    protege_fig = render_figure_block(
+        ASSET_DIR / "protege_classes.jpg",
+        "Figure 1 : Hiérarchie des classes de RespiratoryDiseases.owl dans Protégé Desktop (Disease, Medication, Pathogen).",
+        max_height_mm=85,
+    )
     ui_diag = render_figure_block(
         ASSET_DIR / "ui_diag.png",
-        "Figure 1 : Interface MediOnto RCR — Onglet Diagnostic & Triage Patient (constantes vitales, symptômes, score sémantique et trace explicable).",
+        "Figure 2 : Interface MediOnto RCR — Onglet Diagnostic & Triage (constantes vitales, symptômes, score et trace).",
         max_height_mm=64,
     )
     ui_graph = render_figure_block(
         ASSET_DIR / "ui_graph.png",
-        "Figure 2 : Explorateur interactif de graphe ontologique (zoom, filtrage par catégorie, surlignage des relations OWL et inspection SNOMED CT).",
+        "Figure 3 : Explorateur interactif de graphe ontologique (zoom, filtrage par catégorie et inspection SNOMED CT).",
         max_height_mm=64,
     )
     ui_sparql = render_figure_block(
         ASSET_DIR / "ui_sparql.png",
-        "Figure 3 : Console SPARQL 1.1 avec éditeur monospace, exécution temps réel, filtrage et export CSV.",
+        "Figure 4 : Console SPARQL 1.1 avec exécution temps réel, filtrage et export CSV.",
         max_height_mm=86,
     )
     ui_metrics = render_figure_block(
         ASSET_DIR / "ui_metrics.png",
-        "Figure 4 : Tableau de bord Métriques & Cohorte Hospitalière (indicateurs TBox/ABox, répartition des classes et raisonnement méréologique).",
+        "Figure 5 : Tableau de bord Métriques & Cohorte Hospitalière (indicateurs TBox/ABox et cohorte patients).",
         max_height_mm=86,
     )
 
     fig1 = render_figure_block(
         FIG_DIR / "fig1_ontology_metrics_sparql.png",
-        "Figure 5 : Répartition des 105 classes OWL par axe SNOMED CT et volume de résultats des 8 requêtes SPARQL.",
-        max_height_mm=78,
+        "Figure 6 : Répartition des 105 classes OWL par axe SNOMED CT et volume de résultats des 11 requêtes SPARQL.",
+        max_height_mm=62,
     )
     fig2 = render_figure_block(
         FIG_DIR / "fig2_knowledge_graph_subgraph.png",
-        "Figure 6 : Sous-graphe sémantique OWL (Pneumonie aiguë communautaire & Asthme bronchique).",
+        "Figure 7 : Sous-graphe sémantique OWL (Pneumonie aiguë communautaire & Asthme bronchique).",
         max_height_mm=96,
     )
     fig3 = render_figure_block(
         FIG_DIR / "fig3_mereology_partof.png",
-        "Figure 7 : Méréologie anatomique transitive (partOf) et propagation affects ∘ partOf ⊑ affects.",
+        "Figure 8 : Méréologie anatomique transitive (partOf) et propagation affects ∘ partOf ⊑ affects.",
         max_height_mm=88,
     )
     fig4 = render_figure_block(
         FIG_DIR / "fig4_diagnostic_evaluation.png",
-        "Figure 8 : Scores de confiance sémantique et niveaux de triage sur la cohorte synthétique de test (10 cas).",
+        "Figure 9 : Scores de confiance sémantique et niveaux de triage sur la cohorte synthétique de test (10 cas).",
         max_height_mm=60,
     )
 
@@ -825,9 +830,17 @@ def build_html(om: OntologyManager, metrics: dict, summary: dict) -> str:
     <ul>
       <li><strong>Normalisation RDF/XML standard :</strong> passage du format OWL/XML initial (préfixe résiduel <code>untitled-ontology-3</code>) vers RDF/XML avec un <code>xml:base</code> unifié, assurant une compatibilité totale entre <strong>Protégé Desktop (HermiT/Pellet)</strong>, <strong>RDFLib</strong> et <strong>Owlready2</strong>.</li>
       <li><strong>Moteur d'inférence hybride Python (<code>src/ontology_manager.py</code>) :</strong> combine Owlready2 et RDFLib pour exécuter sans latence de JVM la fermeture transitive <code>partOf+</code>, la propagation <code>affects ∘ partOf</code>, la classification <code>EquivalentClass</code> et le point d'accès SPARQL 1.1.</li>
-      <li><strong>Moteur diagnostique pondéré et explicable (<code>src/diagnostic_engine.py</code>) :</strong> associe subsomption OWL (ex. <code>DryCough ⊑ Cough</code>), pondération clinique des symptômes spécifiques (<code>Anosmia</code>, <code>Wheezing</code>, <code>FacialPain</code>, <code>Dyspnea</code>), règles vitales (T ≥ 38,5 °C ⇒ <code>HighFever</code> ; SpO₂ ≤ 93 % ⇒ <code>UrgentTriagePatient</code>) et filtrage de sécurité <code>contraindicatedFor</code>.</li>
-      <li><strong>Serveur HTTP léger (<code>src/web_app.py</code>) :</strong> API REST (<code>/api/bootstrap</code>, <code>/api/diagnose</code>, <code>/api/sparql</code>, <code>/api/graph</code>) servant une SPA autonome entièrement utilisable hors ligne.</li>
+      <li><strong>Moteur diagnostique pondéré et explicable (<code>src/diagnostic_engine.py</code>) :</strong> associe subsomption OWL (ex. <code>DryCough ⊑ Cough</code>), pondération clinique des symptômes spécifiques (<code>Anosmia</code>, <code>Wheezing</code>, <code>FacialPain</code>, <code>Dyspnea</code>), règles vitales (T ≥ 38,5 °C ⇒ <code>HighFever</code> ; SpO₂ ≤ 93 % ⇒ <code>UrgentTriagePatient</code>), métadonnées cliniques (<code>severityLevel</code>, <code>isContagious</code>, <code>typicalDurationDays</code>, <code>clinicalGuideline</code>), ciblage symptomatique (<code>treatsSymptom</code>), statut d'ordonnance (<code>requiresPrescription</code>) et filtrage de sécurité <code>contraindicatedFor</code>.</li>
+      <li><strong>Serveur HTTP léger (<code>src/web_app.py</code>) :</strong> API REST (<code>/api/bootstrap</code>, <code>/api/diagnose</code>, <code>/api/sparql</code>, <code>/api/graph</code>) servant une interface autonome et les ressources locales (dont <code>static/vendor/gsap.min.js</code>) utilisables entièrement hors ligne.</li>
     </ul>
+
+    <h3 class="sub">Validation structurelle sous Protégé Desktop</h3>
+    <p>
+      L'ouverture du fichier <code>RespiratoryDiseases.owl</code> dans Protégé Desktop confirme la cohérence de la
+      hiérarchie des classes (<code>Disease</code>, <code>Medication</code>, <code>Pathogen</code>, etc.) ainsi que la
+      prise en charge des classes définies (comme <code>Infectious Disease</code>, marquée par le symbole d'équivalence).
+    </p>
+    {protege_fig}
   </section>
 
   <!-- ======================= CHAPITRE 3 : INTERFACE WEB & UX ======================= -->
@@ -836,30 +849,28 @@ def build_html(om: OntologyManager, metrics: dict, summary: dict) -> str:
 
     <h2 class="section">3.1 Principes de conception et autonomie hors ligne</h2>
     <p>
-      Pour rendre le raisonnement ontologique immédiatement manipulable par un clinicien ou un jury de soutenance,
-      l'interface utilisateur (<code>static/index.html</code>) a été entièrement refondue selon une approche
-      <strong>clinique moderne</strong> : hiérarchie visuelle épurée, palette sarcelle/bleu/violet cohérente avec les
-      rôles sémantiques, <strong>bascule Clair / Sombre</strong> persistée dans <code>localStorage</code>, icônes SVG
-      vectorielles intégrées et <strong>zéro dépendance CDN externe</strong> afin de garantir un fonctionnement
-      100 % hors ligne sur ordinateur comme sur mobile.
+      Pour rendre le raisonnement ontologique immédiatement manipulable par un clinicien ou lors de la soutenance,
+      l'interface utilisateur (<code>static/index.html</code>) adopte une ergonomie <strong>Soft Bento Hospital</strong>
+      claire et structurée en cartes modulaires, animée avec <strong>GSAP hébergé localement</strong>
+      (<code>static/vendor/gsap.min.js</code>) et <strong>zéro dépendance CDN externe</strong> afin de garantir un
+      fonctionnement 100 % hors ligne sur ordinateur comme sur mobile.
     </p>
 
     <h2 class="section">3.2 Parcours des quatre modules applicatifs</h2>
     <p>
-      <strong>Onglet 1 — Diagnostic &amp; Triage Patient :</strong> panneau patient fixe (<em>sticky</em>) permettant
-      de charger un cas ABox ou de saisir manuellement constantes vitales (avec indicateurs de gravité temps réel
-      sur l'âge, la fièvre et la SpO₂), symptômes et facteurs de risque via filtrage instantané. Les résultats
-      affichent la bannière de triage OWL, le diagnostic différentiel classé avec barre de confiance, les alertes de
-      contre-indication séparées des traitements recommandés, ainsi que la trace explicable en ligne de temps.
+      <strong>Onglet 1 — Diagnostic &amp; Triage :</strong> formulaire clinique permettant de charger un cas ABox ou de
+      saisir manuellement constantes vitales, symptômes et facteurs de risque. Les cartes Bento affichent le triage OWL,
+      la durée typique et contagiosité, la recommandation <code>clinicalGuideline</code>, les diagnostics différentiels,
+      les médicaments avec statut d'ordonnance (<code>requiresPrescription</code>) et symptômes soulagés
+      (<code>treatsSymptom</code>), ainsi que la trace d'inférence.
     </p>
     {ui_diag}
 
     <p>
-      <strong>Onglet 2 — Explorateur de Graphe Ontologique :</strong> rendu Canvas haute densité (<code>devicePixelRatio</code>)
-      adaptatif au thème, prenant en charge le glisser-déposer des nœuds, le panoramique, le zoom molette, la recherche
-      d'un concept, le filtrage interactif par catégorie (maladies, symptômes, organes, médicaments, pathogènes, facteurs
-      de risque), le surlignage du voisinage et l'affichage des labels de relations (<code>hasSymptom</code>,
-      <code>affects</code>, <code>causedBy</code>, <code>treatedBy</code>, <code>partOf</code>).
+      <strong>Onglet 2 — Explorateur de Graphe Ontologique :</strong> rendu interactif des concepts et relations OWL
+      (<code>hasSymptom</code>, <code>affects</code>, <code>causedBy</code>, <code>treatedBy</code>,
+      <code>treatsSymptom</code>, <code>hasRiskFactor</code>, <code>partOf</code>), avec glisser-déposer des nœuds,
+      panoramique, zoom, filtrage par catégorie et inspection des codes SNOMED CT.
     </p>
     {ui_graph}
   </section>
@@ -895,9 +906,10 @@ def build_html(om: OntologyManager, metrics: dict, summary: dict) -> str:
 
     <h2 class="section">4.1 Couverture de l'ontologie et requêtes SPARQL 1.1</h2>
     <p>
-      Huit requêtes SPARQL 1.1 prédéfinies dans <code>src/sparql_queries.py</code> illustrent l'exploitation concrète
+      Onze requêtes SPARQL 1.1 prédéfinies dans <code>src/sparql_queries.py</code> illustrent l'exploitation concrète
       de la base de connaissances (catalogue terminologique, restrictions existentielles, distinction virus/bactéries,
-      contre-indications, chemins de propriétés transitifs <code>:partOf+</code> et triage critique des patients).
+      contre-indications, chemins de propriétés transitifs <code>:partOf+</code>, métadonnées cliniques, soulagement
+      symptomatique et suivi des dossiers patients ABox).
     </p>
     <table>
       <thead>
@@ -917,8 +929,8 @@ def build_html(om: OntologyManager, metrics: dict, summary: dict) -> str:
   <section class="page-break">
     <h2 class="section">4.2 Graphe sémantique et raisonnement méréologique</h2>
     <p>
-      La figure 6 illustre le maillage sémantique multi-relationnel centré sur deux pathologies majeures
-      (pneumonie aiguë communautaire et asthme bronchique), tandis que la figure 7 met en évidence la fermeture
+      La figure 7 illustre le maillage sémantique multi-relationnel centré sur deux pathologies majeures
+      (pneumonie aiguë communautaire et asthme bronchique), tandis que la figure 8 met en évidence la fermeture
       transitive <code>partOf+</code> et la chaîne <code>affects ∘ partOf ⊑ affects</code> entre les voies
       respiratoires supérieures et inférieures.
     </p>

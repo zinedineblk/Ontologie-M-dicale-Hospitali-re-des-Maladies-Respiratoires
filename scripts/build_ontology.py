@@ -502,35 +502,57 @@ def build_ontology() -> Path:
             label = [locstr("Mucolytic", "en"), locstr("Mucolytique / Fluidifiant bronchique", "fr")]
 
         class Amoxicillin(Antibiotic):
-            is_a = [contraindicatedFor.some(PenicillinAllergy)]
+            is_a = [
+                contraindicatedFor.some(PenicillinAllergy),
+                requiresPrescription.value(True),
+            ]
             label = [locstr("Amoxicillin", "en"), locstr("Amoxicilline", "fr")]
             snomedCode = ["372687004"]
 
         class Azithromycin(Antibiotic):
+            is_a = [requiresPrescription.value(True)]
             label = [locstr("Azithromycin", "en"), locstr("Azithromycine", "fr")]
             snomedCode = ["387531004"]
 
         class Salbutamol(Bronchodilator):
-            is_a = [treatsSymptom.some(Wheezing), treatsSymptom.some(Dyspnea)]
+            is_a = [
+                treatsSymptom.some(Wheezing),
+                treatsSymptom.some(Dyspnea),
+                requiresPrescription.value(True),
+            ]
             label = [locstr("Salbutamol (Albuterol)", "en"), locstr("Salbutamol (Ventoline)", "fr")]
             snomedCode = ["372895004"]
 
         class Ipratropium(Bronchodilator):
-            is_a = [treatsSymptom.some(Dyspnea), treatsSymptom.some(Wheezing)]
+            is_a = [
+                treatsSymptom.some(Dyspnea),
+                treatsSymptom.some(Wheezing),
+                requiresPrescription.value(True),
+            ]
             label = [locstr("Ipratropium Bromide", "en"), locstr("Bromure d'ipratropium", "fr")]
             snomedCode = ["372518007"]
 
         class Budesonide(Corticosteroid):
+            is_a = [requiresPrescription.value(True)]
             label = [locstr("Budesonide (Inhaled)", "en"), locstr("Budésonide (Inhalé)", "fr")]
             snomedCode = ["387361006"]
 
         class Prednisolone(Corticosteroid):
-            is_a = [contraindicatedFor.some(PepticUlcerHistory)]
+            is_a = [
+                contraindicatedFor.some(PepticUlcerHistory),
+                requiresPrescription.value(True),
+            ]
             label = [locstr("Prednisolone", "en"), locstr("Prednisolone", "fr")]
             snomedCode = ["116601002"]
 
         class Paracetamol(AnalgesicAntipyretic):
-            is_a = [treatsSymptom.some(Fever), treatsSymptom.some(Headache), treatsSymptom.some(SoreThroat), treatsSymptom.some(Myalgia)]
+            is_a = [
+                treatsSymptom.some(Fever),
+                treatsSymptom.some(Headache),
+                treatsSymptom.some(SoreThroat),
+                treatsSymptom.some(Myalgia),
+                requiresPrescription.value(False),
+            ]
             label = [locstr("Paracetamol (Acetaminophen)", "en"), locstr("Paracétamol", "fr")]
             snomedCode = ["387517004"]
 
@@ -540,21 +562,31 @@ def build_ontology() -> Path:
                 treatsSymptom.some(Headache),
                 treatsSymptom.some(FacialPain),
                 contraindicatedFor.some(PepticUlcerHistory),
+                requiresPrescription.value(False),
             ]
             label = [locstr("Ibuprofen", "en"), locstr("Ibuprofène", "fr")]
             snomedCode = ["387207008"]
 
         class Oseltamivir(Antiviral):
+            is_a = [requiresPrescription.value(True)]
             label = [locstr("Oseltamivir", "en"), locstr("Oseltamivir (Tamiflu)", "fr")]
             snomedCode = ["777006006"]
 
         class Cetirizine(Antihistamine):
-            is_a = [treatsSymptom.some(Sneezing), treatsSymptom.some(RunnyNose), treatsSymptom.some(NasalCongestion)]
+            is_a = [
+                treatsSymptom.some(Sneezing),
+                treatsSymptom.some(RunnyNose),
+                treatsSymptom.some(NasalCongestion),
+                requiresPrescription.value(False),
+            ]
             label = [locstr("Cetirizine", "en"), locstr("Cétirizine", "fr")]
             snomedCode = ["372523007"]
 
         class Acetylcysteine(Mucolytic):
-            is_a = [treatsSymptom.some(ProductiveCough)]
+            is_a = [
+                treatsSymptom.some(ProductiveCough),
+                requiresPrescription.value(False),
+            ]
             label = [locstr("Acetylcysteine", "en"), locstr("Acétylcystéine", "fr")]
             snomedCode = ["387440002"]
 
@@ -600,7 +632,14 @@ def build_ontology() -> Path:
             label = [locstr("Acute Nasopharyngitis (Common Cold)", "en"), locstr("Rhinopharyngite aiguë (Rhume)", "fr")]
             snomedCode = ["82272006"]
             icd10Code = ["J00"]
+            clinicalGuideline = [locstr(
+                "Traitement symptomatique (repos, hydratation, antipyrétiques) ; antibiothérapie non recommandée (origine virale).",
+                "fr",
+            )]
             is_a = [
+                severityLevel.value("MODÉRÉ"),
+                isContagious.value(True),
+                typicalDurationDays.value(7),
                 affects.some(NasalCavity),
                 affects.some(NasalMucosa),
                 affects.some(Nasopharynx),
@@ -629,7 +668,14 @@ def build_ontology() -> Path:
             label = [locstr("Acute Sinusitis", "en"), locstr("Sinusite aiguë", "fr")]
             snomedCode = ["195653007"]
             icd10Code = ["J01"]
+            clinicalGuideline = [locstr(
+                "Antalgiques en première intention ; antibiothérapie réservée aux formes bactériennes persistantes (> 10 jours) ou sévères.",
+                "fr",
+            )]
             is_a = [
+                severityLevel.value("MODÉRÉ"),
+                isContagious.value(False),
+                typicalDurationDays.value(10),
                 affects.some(ParanasalSinuses),
                 affects.some(NasalMucosa),
                 causedBy.some(Rhinovirus),
@@ -652,7 +698,14 @@ def build_ontology() -> Path:
             label = [locstr("Acute Pharyngitis (Strep / Viral Throat)", "en"), locstr("Pharyngite / Angine aiguë", "fr")]
             snomedCode = ["27321001"]
             icd10Code = ["J02"]
+            clinicalGuideline = [locstr(
+                "Test rapide streptocoque (TROD) recommandé ; amoxicilline si positif (azithromycine en cas d'allergie à la pénicilline).",
+                "fr",
+            )]
             is_a = [
+                severityLevel.value("MODÉRÉ"),
+                isContagious.value(True),
+                typicalDurationDays.value(7),
                 affects.some(Pharynx),
                 affects.some(Larynx),
                 causedBy.some(StreptococcusPyogenes),
@@ -673,7 +726,14 @@ def build_ontology() -> Path:
             label = [locstr("Acute Bronchitis", "en"), locstr("Bronchite aiguë", "fr")]
             snomedCode = ["10509002"]
             icd10Code = ["J20"]
+            clinicalGuideline = [locstr(
+                "Prise en charge symptomatique (hydratation, antipyrétiques, bronchodilatateur si sifflement) ; pas d'antibiotiques en première intention.",
+                "fr",
+            )]
             is_a = [
+                severityLevel.value("MODÉRÉ"),
+                isContagious.value(True),
+                typicalDurationDays.value(14),
                 affects.some(Bronchi),
                 affects.some(Trachea),
                 causedBy.some(Adenovirus),
@@ -697,7 +757,14 @@ def build_ontology() -> Path:
             label = [locstr("Community-Acquired Pneumonia", "en"), locstr("Pneumonie aiguë communautaire", "fr")]
             snomedCode = ["385093006"]
             icd10Code = ["J18"]
+            clinicalGuideline = [locstr(
+                "Évaluation de gravité (CURB-65 / SpO2) et antibiothérapie probabiliste précoce ciblant le pneumocoque (amoxicilline ou macrolide).",
+                "fr",
+            )]
             is_a = [
+                severityLevel.value("URGENT"),
+                isContagious.value(False),
+                typicalDurationDays.value(14),
                 affects.some(Alveoli),
                 affects.some(Lungs),
                 affects.some(Pleura),
@@ -722,7 +789,14 @@ def build_ontology() -> Path:
             label = [locstr("Seasonal Influenza (Flu)", "en"), locstr("Grippe saisonnière", "fr")]
             snomedCode = ["6142004"]
             icd10Code = ["J10"]
+            clinicalGuideline = [locstr(
+                "Isolement, repos et antipyrétiques ; oseltamivir à envisager précocement (< 48 h) chez les patients à risque ou formes graves.",
+                "fr",
+            )]
             is_a = [
+                severityLevel.value("MODÉRÉ"),
+                isContagious.value(True),
+                typicalDurationDays.value(7),
                 affects.some(Trachea),
                 affects.some(Bronchi),
                 affects.some(Nasopharynx),
@@ -746,7 +820,14 @@ def build_ontology() -> Path:
             label = [locstr("COVID-19", "en"), locstr("COVID-19 (Infection à SARS-CoV-2)", "fr")]
             snomedCode = ["1119302008"]
             icd10Code = ["U07.1"]
+            clinicalGuideline = [locstr(
+                "Isolement, surveillance SpO2 rapprochée, traitement symptomatique et corticothérapie uniquement en cas de forme sévère hypoxémiante.",
+                "fr",
+            )]
             is_a = [
+                severityLevel.value("URGENT"),
+                isContagious.value(True),
+                typicalDurationDays.value(10),
                 affects.some(Alveoli),
                 affects.some(Lungs),
                 affects.some(Nasopharynx),
@@ -770,7 +851,14 @@ def build_ontology() -> Path:
             label = [locstr("Bronchial Asthma", "en"), locstr("Asthme bronchique", "fr")]
             snomedCode = ["195967001"]
             icd10Code = ["J45"]
+            clinicalGuideline = [locstr(
+                "Pathologie chronique : bronchodilatateur de secours (salbutamol) en crise aiguë, corticoïde inhalé de fond (budésonide) et éviction des allergènes.",
+                "fr",
+            )]
             is_a = [
+                severityLevel.value("URGENT"),
+                isContagious.value(False),
+                typicalDurationDays.value(365),
                 affects.some(Bronchi),
                 affects.some(Bronchioles),
                 hasSymptom.some(Wheezing),
@@ -790,7 +878,14 @@ def build_ontology() -> Path:
             label = [locstr("Chronic Obstructive Pulmonary Disease (COPD)", "en"), locstr("Bronchopneumopathie chronique obstructive (BPCO)", "fr")]
             snomedCode = ["13645005"]
             icd10Code = ["J44"]
+            clinicalGuideline = [locstr(
+                "Pathologie chronique : sevrage tabagique prioritaire, bronchodilatateurs inhalés (ipratropium/salbutamol) et corticoïde inhalé selon la sévérité.",
+                "fr",
+            )]
             is_a = [
+                severityLevel.value("URGENT"),
+                isContagious.value(False),
+                typicalDurationDays.value(365),
                 affects.some(Bronchi),
                 affects.some(Bronchioles),
                 affects.some(Alveoli),
@@ -813,7 +908,14 @@ def build_ontology() -> Path:
             label = [locstr("Allergic Rhinitis", "en"), locstr("Rhinite allergique", "fr")]
             snomedCode = ["61582000"]
             icd10Code = ["J30"]
+            clinicalGuideline = [locstr(
+                "Éviction des allergènes, antihistaminique oral (cétirizine) et corticoïde intranasal (budésonide) en cas de gêne persistante.",
+                "fr",
+            )]
             is_a = [
+                severityLevel.value("FAIBLE"),
+                isContagious.value(False),
+                typicalDurationDays.value(90),
                 affects.some(NasalCavity),
                 affects.some(NasalMucosa),
                 hasSymptom.some(Sneezing),
@@ -893,6 +995,30 @@ def build_ontology() -> Path:
         rf_penicillin_allergy = PenicillinAllergy("rf_PenicillinAllergy")
         rf_ulcer = PepticUlcerHistory("rf_PepticUlcerHistory")
 
+        # Canonical Disease & Medication Individuals (for patient diagnosedWith / prescribedMedication assertions)
+        dis_nasopharyngitis = AcuteNasopharyngitis("dis_AcuteNasopharyngitis")
+        dis_sinusitis = AcuteSinusitis("dis_AcuteSinusitis")
+        dis_pharyngitis = AcutePharyngitis("dis_AcutePharyngitis")
+        dis_bronchitis = AcuteBronchitis("dis_AcuteBronchitis")
+        dis_pneumonia = CommunityAcquiredPneumonia("dis_CommunityAcquiredPneumonia")
+        dis_influenza = ViralInfluenza("dis_ViralInfluenza")
+        dis_covid = COVID19("dis_COVID19")
+        dis_asthma = BronchialAsthma("dis_BronchialAsthma")
+        dis_copd = COPD("dis_COPD")
+        dis_rhinitis = AllergicRhinitis("dis_AllergicRhinitis")
+
+        med_amoxicillin = Amoxicillin("med_Amoxicillin")
+        med_azithromycin = Azithromycin("med_Azithromycin")
+        med_salbutamol = Salbutamol("med_Salbutamol")
+        med_ipratropium = Ipratropium("med_Ipratropium")
+        med_budesonide = Budesonide("med_Budesonide")
+        med_prednisolone = Prednisolone("med_Prednisolone")
+        med_paracetamol = Paracetamol("med_Paracetamol")
+        med_ibuprofen = Ibuprofen("med_Ibuprofen")
+        med_oseltamivir = Oseltamivir("med_Oseltamivir")
+        med_cetirizine = Cetirizine("med_Cetirizine")
+        med_acetylcysteine = Acetylcysteine("med_Acetylcysteine")
+
         # ------------------------------------------------------------------
         # Sample Hospital Patients (ABox for Demonstration & SPARQL)
         # ------------------------------------------------------------------
@@ -902,8 +1028,11 @@ def build_ontology() -> Path:
             patientAge=[68],
             bodyTemperature=[39.4],
             oxygenSaturation=[91],
+            severityLevel=["URGENT"],
             presentsSymptom=[s_high_fever, s_prod_cough, s_dyspnea, s_chest_pain, s_chills],
             hasRiskProfile=[rf_elderly, rf_smoking],
+            diagnosedWith=[dis_pneumonia],
+            prescribedMedication=[med_amoxicillin, med_azithromycin, med_paracetamol],
         )
         p2 = Patient(
             "Patient_02_Lina",
@@ -911,8 +1040,11 @@ def build_ontology() -> Path:
             patientAge=[9],
             bodyTemperature=[37.9],
             oxygenSaturation=[99],
+            severityLevel=["MODÉRÉ"],
             presentsSymptom=[s_runny_nose, s_nasal_cong, s_sneezing, s_sore_throat, s_mild_fever],
             hasRiskProfile=[rf_childhood, rf_crowded],
+            diagnosedWith=[dis_nasopharyngitis],
+            prescribedMedication=[med_paracetamol, med_cetirizine],
         )
         p3 = Patient(
             "Patient_03_Yanis",
@@ -920,8 +1052,11 @@ def build_ontology() -> Path:
             patientAge=[14],
             bodyTemperature=[36.9],
             oxygenSaturation=[94],
+            severityLevel=["URGENT"],
             presentsSymptom=[s_wheezing, s_dyspnea, s_dry_cough],
             hasRiskProfile=[rf_allergen, rf_childhood],
+            diagnosedWith=[dis_asthma],
+            prescribedMedication=[med_salbutamol, med_budesonide],
         )
         p4 = Patient(
             "Patient_04_Salma",
@@ -929,8 +1064,11 @@ def build_ontology() -> Path:
             patientAge=[34],
             bodyTemperature=[39.1],
             oxygenSaturation=[97],
+            severityLevel=["URGENT"],
             presentsSymptom=[s_high_fever, s_dry_cough, s_anosmia, s_fatigue, s_myalgia],
             hasRiskProfile=[rf_contact],
+            diagnosedWith=[dis_covid],
+            prescribedMedication=[med_paracetamol, med_prednisolone],
         )
         p5 = Patient(
             "Patient_05_Omar",
@@ -938,8 +1076,11 @@ def build_ontology() -> Path:
             patientAge=[71],
             bodyTemperature=[37.1],
             oxygenSaturation=[90],
+            severityLevel=["URGENT"],
             presentsSymptom=[s_dyspnea, s_prod_cough, s_wheezing, s_fatigue],
             hasRiskProfile=[rf_smoking, rf_elderly, rf_pollution],
+            diagnosedWith=[dis_copd],
+            prescribedMedication=[med_ipratropium, med_salbutamol, med_budesonide, med_acetylcysteine],
         )
         p6 = Patient(
             "Patient_06_Nadia",
@@ -947,8 +1088,11 @@ def build_ontology() -> Path:
             patientAge=[27],
             bodyTemperature=[38.8],
             oxygenSaturation=[98],
+            severityLevel=["URGENT"],
             presentsSymptom=[s_sore_throat, s_high_fever, s_headache, s_fatigue],
             hasRiskProfile=[rf_contact, rf_penicillin_allergy],
+            diagnosedWith=[dis_pharyngitis],
+            prescribedMedication=[med_azithromycin, med_paracetamol],
         )
 
     # Add property chain axiom: affects o partOf -> affects (SNOMED CT-style anatomical propagation)

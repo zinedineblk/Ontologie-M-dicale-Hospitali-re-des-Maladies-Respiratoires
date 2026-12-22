@@ -11,7 +11,7 @@ Ce projet implémente une **ontologie médicale hospitalière des maladies respi
 - `src/` :
   - `ontology_manager.py` : Chargement de l'ontologie, extraction des axiomes TBox/ABox, fermeture transitive `partOf` et chaîne de propriétés `affects o partOf -> affects`.
   - `diagnostic_engine.py` : Moteur de raisonnement diagnostique différentiel, triage clinique (`URGENT`, `MODÉRÉ`, `FAIBLE`) et vérification des contre-indications médicamenteuses.
-  - `sparql_queries.py` : Bibliothèque de 8 requêtes SPARQL 1.1 hospitalières.
+  - `sparql_queries.py` : Bibliothèque de 11 requêtes SPARQL 1.1 hospitalières.
   - `web_app.py` : Serveur HTTP et API REST (`/api/bootstrap`, `/api/diagnose`, `/api/sparql`, `/api/graph`).
 - `static/index.html` : Interface utilisateur Web interactive (fonctionne hors ligne).
 - `data/patients_hospital.json` : Cohorte de 10 cas cliniques étiquetés pour l'évaluation.
@@ -41,7 +41,7 @@ Puis ouvrir un navigateur à l'adresse : **http://127.0.0.1:8080**
 L'interface propose 4 onglets :
 1. **Diagnostic & Triage Patient** : Charger un patient hospitalier pré-enregistré ou saisir manuellement les symptômes, facteurs de risque, âge, température et SpO2, puis lancer le raisonnement pour obtenir le diagnostic différentiel classé, le niveau de triage OWL, les médicaments recommandés, les alertes de contre-indication et la trace explicable.
 2. **Explorateur de Graphe Ontologique** : Visualiser interactivement le graphe sémantique complet ou centré sur une maladie, et cliquer sur chaque nœud pour consulter son code SNOMED CT.
-3. **Console SPARQL** : Exécuter les 8 requêtes prédéfinies ou écrire vos propres requêtes SPARQL 1.1.
+3. **Console SPARQL** : Exécuter les 11 requêtes prédéfinies ou écrire vos propres requêtes SPARQL 1.1.
 4. **Métriques & Cohorte Hospitalière** : Consulter les statistiques de l'ontologie, les patients ABox et les inférences méréologiques `partOf+`.
 
 ### B. Lancer la démonstration en ligne de commande (CLI)

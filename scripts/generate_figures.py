@@ -36,7 +36,7 @@ def fig1_ontology_overview(om: OntologyManager) -> None:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.8))
     bars = ax1.barh(labels, values, color=colors[: len(labels)], edgecolor="#0f172a", linewidth=0.6)
-    ax1.set_title("Répartition des 105 Classes OWL par Axe SNOMED CT", fontsize=11, fontweight="bold")
+    ax1.set_title(f"Répartition des {metrics['total_classes']} Classes OWL par Axe SNOMED CT", fontsize=11, fontweight="bold")
     ax1.set_xlabel("Nombre de classes")
     ax1.grid(axis="x", linestyle="--", alpha=0.4)
     for bar, val in zip(bars, values):
@@ -45,7 +45,7 @@ def fig1_ontology_overview(om: OntologyManager) -> None:
     sparql_titles = [f"Q{i+1}" for i in range(len(PRESET_SPARQL_QUERIES))]
     sparql_counts = [om.execute_sparql(q["query"])["count"] for q in PRESET_SPARQL_QUERIES]
     bars2 = ax2.bar(sparql_titles, sparql_counts, color="#0f766e", edgecolor="#0f172a", linewidth=0.6)
-    ax2.set_title("Résultats des 8 Requêtes SPARQL Hospitalières", fontsize=11, fontweight="bold")
+    ax2.set_title(f"Résultats des {len(PRESET_SPARQL_QUERIES)} Requêtes SPARQL Hospitalières", fontsize=11, fontweight="bold")
     ax2.set_ylabel("Nombre de lignes retournées")
     ax2.grid(axis="y", linestyle="--", alpha=0.4)
     for bar, val in zip(bars2, sparql_counts):

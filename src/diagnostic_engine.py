@@ -153,7 +153,24 @@ class DiagnosticEngine:
             "pathogens": disease.pathogens,
             "pathogens_fr": [self.om.concepts[p].label_fr for p in disease.pathogens if p in self.om.concepts],
             "medications": disease.medications,
+            "severity_level": disease.severity_level,
+            "is_contagious": disease.is_contagious,
+            "typical_duration_days": disease.typical_duration_days,
+            "clinical_guideline": disease.clinical_guideline,
         }
+
+    def _matched_relieved_symptoms(self, med_name: str, patient_sym_set: Set[str]) -> List[str]:
+        """Return symptoms targeted by `treatsSymptom` that match the patient's symptoms (incl. OWL subsumption)."""
+        targets = self.om.medication_symptom_relief.get(med_name, [])
+        if not targets:
+            return []
+        matched: List[str] = []
+        for ps in sorted(patient_sym_set):
+            ps_cls = self.om.onto[ps]
+            ps_anc = {a.name for a in ps_cls.ancestors()} if ps_cls else {ps}
+            if any(t == ps or t in ps_anc for t in targets):
+                matched.append(ps)
+        return matched
 
     def diagnose(self, inp: PatientInput) -> Dict[str, Any]:
         extra_sym, extra_risk, trace = self._infer_vitals_symptoms_and_risks(inp)
@@ -217,16 +234,40 @@ class DiagnosticEngine:
                 )
                 trace.append(stewardship_note)
 
-            # Evaluate candidate medications for top diagnosis
+            if best.get("is_contagious"):
+                trace.append(
+                    f"Mesure d'hygiène (`isContagious = true`) : pathologie contagieuse "
+                    f"(durée typique : {best.get('typical_duration_days')} jours) ; isolement / gestes barrières recommandés."
+                )
+            elif best.get("typical_duration_days") is not None:
+                trace.append(
+                    f"Profil évolutif (`isContagious = false`) : pathologie non contagieuse "
+                    f"(durée typique : {best.get('typical_duration_days')} jours, gravité de base : {best.get('severity_level')})."
+                )
+            if best.get("clinical_guideline"):
+                trace.append(f"Recommandation clinique (`clinicalGuideline`) : {best['clinical_guideline']}")
+
+            # Evaluate candidate medications for top diagnosis (with treatsSymptom & requiresPrescription)
             for med_name in best["medications"]:
                 med_info = self.om.concepts.get(med_name)
                 contras = self.om.medication_contraindications.get(med_name, [])
                 active_contras = [c for c in contras if c in patient_risk_set]
+                relieved_targets = self.om.medication_symptom_relief.get(med_name, [])
+                relieved_patient = self._matched_relieved_symptoms(med_name, patient_sym_set)
+                requires_rx = self.om.medication_requires_prescription.get(med_name)
+                role = (
+                    "Traitement symptomatique (treatsSymptom)"
+                    if relieved_targets
+                    else "Traitement étiologique / de fond"
+                )
                 if active_contras:
                     blocked_meds.append({
                         "name": med_name,
                         "label_fr": med_info.label_fr if med_info else med_name,
                         "snomed_code": med_info.snomed_code if med_info else None,
+                        "requires_prescription": requires_rx,
+                        "relieved_symptoms": relieved_patient,
+                        "relieved_symptoms_fr": [self.om.concepts[s].label_fr for s in relieved_patient if s in self.om.concepts],
                         "reason": f"Contre-indiqué avec : {', '.join(self.om.concepts[c].label_fr for c in active_contras if c in self.om.concepts)}",
                     })
                     trace.append(f"Alerte sécurité médicamenteuse : `{med_name}` écarté (contre-indication : {', '.join(active_contras)}).")
@@ -235,8 +276,22 @@ class DiagnosticEngine:
                         "name": med_name,
                         "label_fr": med_info.label_fr if med_info else med_name,
                         "snomed_code": med_info.snomed_code if med_info else None,
-                        "role": "Traitement étiologique / recommandé",
+                        "requires_prescription": requires_rx,
+                        "relieved_symptoms": relieved_patient,
+                        "relieved_symptoms_fr": [self.om.concepts[s].label_fr for s in relieved_patient if s in self.om.concepts],
+                        "role": role,
                     })
+                    if relieved_patient:
+                        relief_labels = ", ".join(self.om.concepts[s].label_fr for s in relieved_patient if s in self.om.concepts)
+                        trace.append(f"Soulagement symptomatique (`treatsSymptom`) : `{med_name}` cible {relief_labels}.")
+
+            recommended_meds.sort(key=lambda m: (len(m["relieved_symptoms"]), 1 if m["requires_prescription"] else 0), reverse=True)
+
+        owl_patient_assertions = {
+            "diagnosedWith": top_diagnoses[0]["disease"] if top_diagnoses else None,
+            "prescribedMedication": [m["name"] for m in recommended_meds],
+            "severityLevel": triage_level,
+        }
 
         return {
             "patient_name": inp.patient_name,
@@ -253,6 +308,7 @@ class DiagnosticEngine:
             "differential_diagnoses": top_diagnoses,
             "recommended_medications": recommended_meds,
             "contraindicated_medications": blocked_meds,
+            "owl_patient_assertions": owl_patient_assertions,
             "stewardship_note": stewardship_note,
             "reasoning_trace": trace,
         }

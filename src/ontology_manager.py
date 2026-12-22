@@ -52,6 +52,10 @@ class DiseaseProfile:
     pathogens: List[str]
     risk_factors: List[str]
     medications: List[str]
+    severity_level: Optional[str] = None
+    is_contagious: Optional[bool] = None
+    typical_duration_days: Optional[int] = None
+    clinical_guideline: Optional[str] = None
 
 
 class OntologyManager:
@@ -83,6 +87,7 @@ class OntologyManager:
         self.diseases: Dict[str, DiseaseProfile] = {}
         self.medication_contraindications: Dict[str, List[str]] = {}
         self.medication_symptom_relief: Dict[str, List[str]] = {}
+        self.medication_requires_prescription: Dict[str, bool] = {}
         self.patients: List[Dict[str, Any]] = []
 
         self._extract_concepts()
@@ -123,6 +128,16 @@ class OntologyManager:
                 if isinstance(val, ThingClass):
                     results.append(val.name)
         return results
+
+    def _get_has_value(self, cls: ThingClass, prop_name: str) -> Any:
+        for expr in cls.is_a:
+            if (
+                isinstance(expr, Restriction)
+                and expr.type == owlready2.VALUE
+                and getattr(expr.property, "name", None) == prop_name
+            ):
+                return expr.value
+        return None
 
     def _extract_concepts(self) -> None:
         for cls in self.onto.classes():
@@ -172,10 +187,13 @@ class OntologyManager:
             if self._get_top_category(cls) == "Medication":
                 contras = self._get_restrictions(cls, "contraindicatedFor")
                 reliefs = self._get_restrictions(cls, "treatsSymptom")
+                req_rx = self._get_has_value(cls, "requiresPrescription")
                 if contras:
                     self.medication_contraindications[cls.name] = contras
                 if reliefs:
                     self.medication_symptom_relief[cls.name] = reliefs
+                if req_rx is not None:
+                    self.medication_requires_prescription[cls.name] = bool(req_rx)
 
     def _is_subclass_of(self, cls_name: str, ancestor_name: str) -> bool:
         cls = self.onto[cls_name]
@@ -207,6 +225,11 @@ class OntologyManager:
             pathogens = self._get_restrictions(cls, "causedBy")
             risk_factors = self._get_restrictions(cls, "hasRiskFactor")
             medications = self._get_restrictions(cls, "treatedBy")
+            severity_level = self._get_has_value(cls, "severityLevel")
+            is_contagious = self._get_has_value(cls, "isContagious")
+            typical_duration_days = self._get_has_value(cls, "typicalDurationDays")
+            guideline_vals = getattr(cls, "clinicalGuideline", [])
+            clinical_guideline = str(guideline_vals[0]) if guideline_vals else None
 
             # Property chain inference: affects o partOf -> affects
             inferred_organs_set: Set[str] = set(direct_organs)
@@ -249,6 +272,10 @@ class OntologyManager:
                 pathogens=pathogens,
                 risk_factors=risk_factors,
                 medications=medications,
+                severity_level=str(severity_level) if severity_level is not None else None,
+                is_contagious=bool(is_contagious) if is_contagious is not None else None,
+                typical_duration_days=int(typical_duration_days) if typical_duration_days is not None else None,
+                clinical_guideline=clinical_guideline,
             )
 
     def _classify_patient_owl(self, symptom_classes: Set[str]) -> List[str]:
@@ -272,6 +299,9 @@ class OntologyManager:
         for ind in patient_cls.instances():
             symptoms = [s.is_a[0].name for s in getattr(ind, "presentsSymptom", []) if s.is_a]
             risks = [r.is_a[0].name for r in getattr(ind, "hasRiskProfile", []) if r.is_a]
+            diagnosed = [d.is_a[0].name for d in getattr(ind, "diagnosedWith", []) if d.is_a]
+            prescribed = [m.is_a[0].name for m in getattr(ind, "prescribedMedication", []) if m.is_a]
+            severity = ind.severityLevel[0] if getattr(ind, "severityLevel", []) else None
             inferred_classes = self._classify_patient_owl(set(symptoms))
             self.patients.append({
                 "id": ind.name,
@@ -279,8 +309,13 @@ class OntologyManager:
                 "age": ind.patientAge[0] if getattr(ind, "patientAge", []) else None,
                 "temperature": ind.bodyTemperature[0] if getattr(ind, "bodyTemperature", []) else None,
                 "spo2": ind.oxygenSaturation[0] if getattr(ind, "oxygenSaturation", []) else None,
+                "severity_level": str(severity) if severity is not None else None,
                 "symptoms": symptoms,
                 "risk_factors": risks,
+                "diagnosed_with": diagnosed,
+                "diagnosed_with_fr": [self.concepts[d].label_fr for d in diagnosed if d in self.concepts],
+                "prescribed_medications": prescribed,
+                "prescribed_medications_fr": [self.concepts[m].label_fr for m in prescribed if m in self.concepts],
                 "inferred_triage_classes": inferred_classes,
             })
 
@@ -346,6 +381,7 @@ class OntologyManager:
             else list(self.diseases.values())
         )
 
+        seen_treats_symptom: Set[Tuple[str, str]] = set()
         for d in target_diseases:
             ensure_node(d.name)
             for sym in d.symptoms:
@@ -363,6 +399,10 @@ class OntologyManager:
             for med in d.medications:
                 ensure_node(med)
                 edges.append({"source": d.name, "target": med, "relation": "treatedBy"})
+                for relieved_sym in self.medication_symptom_relief.get(med, []):
+                    if relieved_sym in nodes and (med, relieved_sym) not in seen_treats_symptom:
+                        seen_treats_symptom.add((med, relieved_sym))
+                        edges.append({"source": med, "target": relieved_sym, "relation": "treatsSymptom"})
 
         # Add anatomical partOf links among included organs
         for org in list(nodes.keys()):

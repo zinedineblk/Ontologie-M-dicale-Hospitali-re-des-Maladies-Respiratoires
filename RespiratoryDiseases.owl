@@ -16,16 +16,16 @@
   <rdfs:domain rdf:resource="#Disease"/>
   <rdfs:range rdf:resource="#Symptom"/>
   <owl:inverseOf rdf:resource="#isSymptomOf"/>
-  <rdfs:label xml:lang="fr">a pour symptôme</rdfs:label>
   <rdfs:label xml:lang="en">has symptom</rdfs:label>
+  <rdfs:label xml:lang="fr">a pour symptôme</rdfs:label>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#isSymptomOf">
   <rdfs:domain rdf:resource="#Symptom"/>
   <rdfs:range rdf:resource="#Disease"/>
   <owl:inverseOf rdf:resource="#hasSymptom"/>
-  <rdfs:label xml:lang="en">is symptom of</rdfs:label>
   <rdfs:label xml:lang="fr">est un symptôme de</rdfs:label>
+  <rdfs:label xml:lang="en">is symptom of</rdfs:label>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#affects">
@@ -43,24 +43,24 @@
       </rdf:rest>
     </rdf:Description>
   </owl:propertyChainAxiom>
-  <rdfs:label xml:lang="fr">affecte l'organe</rdfs:label>
   <rdfs:label xml:lang="en">affects</rdfs:label>
+  <rdfs:label xml:lang="fr">affecte l'organe</rdfs:label>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#affectedBy">
   <rdfs:domain rdf:resource="#AnatomicalStructure"/>
   <rdfs:range rdf:resource="#Disease"/>
   <owl:inverseOf rdf:resource="#affects"/>
-  <rdfs:label xml:lang="fr">est affecté par</rdfs:label>
   <rdfs:label xml:lang="en">affected by</rdfs:label>
+  <rdfs:label xml:lang="fr">est affecté par</rdfs:label>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#causedBy">
   <rdfs:domain rdf:resource="#Disease"/>
   <rdfs:range rdf:resource="#Pathogen"/>
   <owl:inverseOf rdf:resource="#causes"/>
-  <rdfs:label xml:lang="en">caused by</rdfs:label>
   <rdfs:label xml:lang="fr">causée par</rdfs:label>
+  <rdfs:label xml:lang="en">caused by</rdfs:label>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#causes">
@@ -82,8 +82,8 @@
   <rdfs:domain rdf:resource="#Disease"/>
   <rdfs:range rdf:resource="#Medication"/>
   <owl:inverseOf rdf:resource="#treats"/>
-  <rdfs:label xml:lang="en">treated by</rdfs:label>
   <rdfs:label xml:lang="fr">traitée par</rdfs:label>
+  <rdfs:label xml:lang="en">treated by</rdfs:label>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#treats">
@@ -120,8 +120,8 @@
   <rdfs:domain rdf:resource="#AnatomicalStructure"/>
   <rdfs:range rdf:resource="#AnatomicalStructure"/>
   <owl:inverseOf rdf:resource="#hasPart"/>
-  <rdfs:label xml:lang="en">part of</rdfs:label>
   <rdfs:label xml:lang="fr">fait partie de</rdfs:label>
+  <rdfs:label xml:lang="en">part of</rdfs:label>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#hasPart">
@@ -143,15 +143,15 @@
 <owl:ObjectProperty rdf:about="#hasRiskProfile">
   <rdfs:domain rdf:resource="#Patient"/>
   <rdfs:range rdf:resource="#RiskFactor"/>
-  <rdfs:label xml:lang="fr">présente le facteur de risque</rdfs:label>
   <rdfs:label xml:lang="en">has risk profile</rdfs:label>
+  <rdfs:label xml:lang="fr">présente le facteur de risque</rdfs:label>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#diagnosedWith">
   <rdfs:domain rdf:resource="#Patient"/>
   <rdfs:range rdf:resource="#Disease"/>
-  <rdfs:label xml:lang="fr">diagnostiqué avec</rdfs:label>
   <rdfs:label xml:lang="en">diagnosed with</rdfs:label>
+  <rdfs:label xml:lang="fr">diagnostiqué avec</rdfs:label>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#prescribedMedication">
@@ -171,8 +171,8 @@
     </owl:Class>
   </rdfs:domain>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  <rdfs:label xml:lang="en">severity level</rdfs:label>
   <rdfs:label xml:lang="fr">niveau de gravité</rdfs:label>
+  <rdfs:label xml:lang="en">severity level</rdfs:label>
 </owl:DatatypeProperty>
 
 <owl:DatatypeProperty rdf:about="#isContagious">
@@ -192,15 +192,15 @@
 <owl:DatatypeProperty rdf:about="#typicalDurationDays">
   <rdfs:domain rdf:resource="#Disease"/>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-  <rdfs:label xml:lang="fr">durée typique (jours)</rdfs:label>
   <rdfs:label xml:lang="en">typical duration (days)</rdfs:label>
+  <rdfs:label xml:lang="fr">durée typique (jours)</rdfs:label>
 </owl:DatatypeProperty>
 
 <owl:DatatypeProperty rdf:about="#patientAge">
   <rdfs:domain rdf:resource="#Patient"/>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-  <rdfs:label xml:lang="en">patient age</rdfs:label>
   <rdfs:label xml:lang="fr">âge du patient</rdfs:label>
+  <rdfs:label xml:lang="en">patient age</rdfs:label>
 </owl:DatatypeProperty>
 
 <owl:DatatypeProperty rdf:about="#patientName">
@@ -220,8 +220,8 @@
 <owl:DatatypeProperty rdf:about="#oxygenSaturation">
   <rdfs:domain rdf:resource="#Patient"/>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-  <rdfs:label xml:lang="fr">saturation en oxygène (%)</rdfs:label>
   <rdfs:label xml:lang="en">SpO2 (%)</rdfs:label>
+  <rdfs:label xml:lang="fr">saturation en oxygène (%)</rdfs:label>
 </owl:DatatypeProperty>
 
 <owl:AnnotationProperty rdf:about="#snomedCode"/>
@@ -232,16 +232,16 @@
 
 <owl:Class rdf:about="#Disease">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  <rdfs:label xml:lang="fr">Maladie</rdfs:label>
   <rdfs:label xml:lang="en">Disease</rdfs:label>
+  <rdfs:label xml:lang="fr">Maladie</rdfs:label>
   <rdfs:comment xml:lang="en">Clinical disorder affecting anatomical structures (SNOMED CT Disorder hierarchy).</rdfs:comment>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">64572001</snomedCode>
 </owl:Class>
 
 <owl:Class rdf:about="#Symptom">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  <rdfs:label xml:lang="fr">Symptôme</rdfs:label>
   <rdfs:label xml:lang="en">Symptom</rdfs:label>
+  <rdfs:label xml:lang="fr">Symptôme</rdfs:label>
   <rdfs:comment xml:lang="en">Observable clinical finding reported by or observed in a patient (SNOMED CT Finding hierarchy).</rdfs:comment>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">418799008</snomedCode>
 </owl:Class>
@@ -264,8 +264,8 @@
 
 <owl:Class rdf:about="#Pathogen">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  <rdfs:label xml:lang="en">Pathogen</rdfs:label>
   <rdfs:label xml:lang="fr">Agent pathogène</rdfs:label>
+  <rdfs:label xml:lang="en">Pathogen</rdfs:label>
   <rdfs:comment xml:lang="en">Infectious biological agent causing disease (SNOMED CT Organism).</rdfs:comment>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">410607006</snomedCode>
 </owl:Class>
@@ -280,8 +280,8 @@
 
 <owl:Class rdf:about="#Patient">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  <rdfs:label xml:lang="fr">Patient</rdfs:label>
   <rdfs:label xml:lang="en">Patient</rdfs:label>
+  <rdfs:label xml:lang="fr">Patient</rdfs:label>
   <rdfs:comment xml:lang="en">Hospital patient evaluated during a respiratory clinical consultation.</rdfs:comment>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">116154003</snomedCode>
 </owl:Class>
@@ -353,8 +353,8 @@
       <owl:someValuesFrom rdf:resource="#UpperRespiratoryTract"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="fr">Nasopharynx</rdfs:label>
   <rdfs:label xml:lang="en">Nasopharynx</rdfs:label>
+  <rdfs:label xml:lang="fr">Nasopharynx</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">71836000</snomedCode>
 </owl:Class>
 
@@ -392,8 +392,8 @@
       <owl:someValuesFrom rdf:resource="#UpperRespiratoryTract"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="fr">Larynx</rdfs:label>
   <rdfs:label xml:lang="en">Larynx</rdfs:label>
+  <rdfs:label xml:lang="fr">Larynx</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4596009</snomedCode>
 </owl:Class>
 
@@ -405,8 +405,8 @@
       <owl:someValuesFrom rdf:resource="#LowerRespiratoryTract"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="en">Trachea</rdfs:label>
   <rdfs:label xml:lang="fr">Trachée</rdfs:label>
+  <rdfs:label xml:lang="en">Trachea</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">85567004</snomedCode>
 </owl:Class>
 
@@ -418,8 +418,8 @@
       <owl:someValuesFrom rdf:resource="#LowerRespiratoryTract"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="fr">Poumons</rdfs:label>
   <rdfs:label xml:lang="en">Lungs</rdfs:label>
+  <rdfs:label xml:lang="fr">Poumons</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">39607008</snomedCode>
 </owl:Class>
 
@@ -431,8 +431,8 @@
       <owl:someValuesFrom rdf:resource="#Lungs"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="fr">Bronches</rdfs:label>
   <rdfs:label xml:lang="en">Bronchi</rdfs:label>
+  <rdfs:label xml:lang="fr">Bronches</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">955009</snomedCode>
 </owl:Class>
 
@@ -457,8 +457,8 @@
       <owl:someValuesFrom rdf:resource="#Lungs"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="fr">Alvéoles pulmonaires</rdfs:label>
   <rdfs:label xml:lang="en">Alveoli</rdfs:label>
+  <rdfs:label xml:lang="fr">Alvéoles pulmonaires</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">361364000</snomedCode>
 </owl:Class>
 
@@ -477,26 +477,26 @@
 
 <owl:Class rdf:about="#UpperAirwaySymptom">
   <rdfs:subClassOf rdf:resource="#Symptom"/>
-  <rdfs:label xml:lang="en">Upper Airway Symptom</rdfs:label>
   <rdfs:label xml:lang="fr">Symptôme des voies hautes</rdfs:label>
+  <rdfs:label xml:lang="en">Upper Airway Symptom</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#LowerAirwaySymptom">
   <rdfs:subClassOf rdf:resource="#Symptom"/>
-  <rdfs:label xml:lang="fr">Symptôme des voies basses</rdfs:label>
   <rdfs:label xml:lang="en">Lower Airway Symptom</rdfs:label>
+  <rdfs:label xml:lang="fr">Symptôme des voies basses</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#SystemicSymptom">
   <rdfs:subClassOf rdf:resource="#Symptom"/>
-  <rdfs:label xml:lang="en">Systemic Symptom</rdfs:label>
   <rdfs:label xml:lang="fr">Symptôme général / systémique</rdfs:label>
+  <rdfs:label xml:lang="en">Systemic Symptom</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#NasalCongestion">
   <rdfs:subClassOf rdf:resource="#UpperAirwaySymptom"/>
-  <rdfs:label xml:lang="fr">Congestion nasale</rdfs:label>
   <rdfs:label xml:lang="en">Nasal Congestion</rdfs:label>
+  <rdfs:label xml:lang="fr">Congestion nasale</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">68235000</snomedCode>
 </owl:Class>
 
@@ -523,8 +523,8 @@
 
 <owl:Class rdf:about="#FacialPain">
   <rdfs:subClassOf rdf:resource="#UpperAirwaySymptom"/>
-  <rdfs:label xml:lang="en">Facial / Sinus Pain</rdfs:label>
   <rdfs:label xml:lang="fr">Douleur faciale / sinusienne</rdfs:label>
+  <rdfs:label xml:lang="en">Facial / Sinus Pain</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">95668009</snomedCode>
 </owl:Class>
 
@@ -537,8 +537,8 @@
 
 <owl:Class rdf:about="#Cough">
   <rdfs:subClassOf rdf:resource="#LowerAirwaySymptom"/>
-  <rdfs:label xml:lang="fr">Toux</rdfs:label>
   <rdfs:label xml:lang="en">Cough</rdfs:label>
+  <rdfs:label xml:lang="fr">Toux</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">49727002</snomedCode>
 </owl:Class>
 
@@ -579,8 +579,8 @@
 
 <owl:Class rdf:about="#Fever">
   <rdfs:subClassOf rdf:resource="#SystemicSymptom"/>
-  <rdfs:label xml:lang="fr">Fièvre</rdfs:label>
   <rdfs:label xml:lang="en">Fever</rdfs:label>
+  <rdfs:label xml:lang="fr">Fièvre</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">386661006</snomedCode>
 </owl:Class>
 
@@ -593,29 +593,29 @@
 
 <owl:Class rdf:about="#HighFever">
   <rdfs:subClassOf rdf:resource="#Fever"/>
-  <rdfs:label xml:lang="fr">Forte fièvre (&gt;= 38.5°C)</rdfs:label>
   <rdfs:label xml:lang="en">High Fever (&gt;= 38.5°C)</rdfs:label>
+  <rdfs:label xml:lang="fr">Forte fièvre (&gt;= 38.5°C)</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">386661006</snomedCode>
 </owl:Class>
 
 <owl:Class rdf:about="#Fatigue">
   <rdfs:subClassOf rdf:resource="#SystemicSymptom"/>
-  <rdfs:label xml:lang="en">Fatigue</rdfs:label>
   <rdfs:label xml:lang="fr">Fatigue / Asthénie</rdfs:label>
+  <rdfs:label xml:lang="en">Fatigue</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">84229001</snomedCode>
 </owl:Class>
 
 <owl:Class rdf:about="#Headache">
   <rdfs:subClassOf rdf:resource="#SystemicSymptom"/>
-  <rdfs:label xml:lang="en">Headache</rdfs:label>
   <rdfs:label xml:lang="fr">Céphalée / Mal de tête</rdfs:label>
+  <rdfs:label xml:lang="en">Headache</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">25064002</snomedCode>
 </owl:Class>
 
 <owl:Class rdf:about="#Myalgia">
   <rdfs:subClassOf rdf:resource="#SystemicSymptom"/>
-  <rdfs:label xml:lang="fr">Courbatures (Myalgies)</rdfs:label>
   <rdfs:label xml:lang="en">Muscle Pain (Myalgia)</rdfs:label>
+  <rdfs:label xml:lang="fr">Courbatures (Myalgies)</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">68962001</snomedCode>
 </owl:Class>
 
@@ -629,22 +629,22 @@
 <owl:Class rdf:about="#Virus">
   <rdfs:subClassOf rdf:resource="#Pathogen"/>
   <owl:disjointWith rdf:resource="#Bacteria"/>
-  <rdfs:label xml:lang="fr">Virus</rdfs:label>
   <rdfs:label xml:lang="en">Virus</rdfs:label>
+  <rdfs:label xml:lang="fr">Virus</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">49872002</snomedCode>
 </owl:Class>
 
 <owl:Class rdf:about="#Bacteria">
   <rdfs:subClassOf rdf:resource="#Pathogen"/>
-  <rdfs:label xml:lang="en">Bacteria</rdfs:label>
   <rdfs:label xml:lang="fr">Bactérie</rdfs:label>
+  <rdfs:label xml:lang="en">Bacteria</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">409822003</snomedCode>
 </owl:Class>
 
 <owl:Class rdf:about="#Rhinovirus">
   <rdfs:subClassOf rdf:resource="#Virus"/>
-  <rdfs:label xml:lang="fr">Rhinovirus</rdfs:label>
   <rdfs:label xml:lang="en">Rhinovirus</rdfs:label>
+  <rdfs:label xml:lang="fr">Rhinovirus</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">71248009</snomedCode>
 </owl:Class>
 
@@ -657,15 +657,15 @@
 
 <owl:Class rdf:about="#RespiratorySyncytialVirus">
   <rdfs:subClassOf rdf:resource="#Virus"/>
-  <rdfs:label xml:lang="en">Respiratory Syncytial Virus (RSV)</rdfs:label>
   <rdfs:label xml:lang="fr">Virus respiratoire syncytial (VRS)</rdfs:label>
+  <rdfs:label xml:lang="en">Respiratory Syncytial Virus (RSV)</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">64151009</snomedCode>
 </owl:Class>
 
 <owl:Class rdf:about="#SeasonalCoronavirus">
   <rdfs:subClassOf rdf:resource="#Virus"/>
-  <rdfs:label xml:lang="fr">Coronavirus saisonnier</rdfs:label>
   <rdfs:label xml:lang="en">Seasonal Coronavirus</rdfs:label>
+  <rdfs:label xml:lang="fr">Coronavirus saisonnier</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">243606008</snomedCode>
 </owl:Class>
 
@@ -685,8 +685,8 @@
 
 <owl:Class rdf:about="#StreptococcusPneumoniae">
   <rdfs:subClassOf rdf:resource="#Bacteria"/>
-  <rdfs:label xml:lang="en">Streptococcus pneumoniae</rdfs:label>
   <rdfs:label xml:lang="fr">Pneumocoque (Streptococcus pneumoniae)</rdfs:label>
+  <rdfs:label xml:lang="en">Streptococcus pneumoniae</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9861002</snomedCode>
 </owl:Class>
 
@@ -699,8 +699,8 @@
 
 <owl:Class rdf:about="#HaemophilusInfluenzae">
   <rdfs:subClassOf rdf:resource="#Bacteria"/>
-  <rdfs:label xml:lang="fr">Haemophilus influenzae</rdfs:label>
   <rdfs:label xml:lang="en">Haemophilus influenzae</rdfs:label>
+  <rdfs:label xml:lang="fr">Haemophilus influenzae</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">44470000</snomedCode>
 </owl:Class>
 
@@ -712,8 +712,8 @@
 
 <owl:Class rdf:about="#ElderlyAge">
   <rdfs:subClassOf rdf:resource="#RiskFactor"/>
-  <rdfs:label xml:lang="fr">Âge avancé (&gt; 65 ans)</rdfs:label>
   <rdfs:label xml:lang="en">Elderly Age (&gt; 65 years)</rdfs:label>
+  <rdfs:label xml:lang="fr">Âge avancé (&gt; 65 ans)</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#CloseContactWithInfectedPerson">
@@ -743,14 +743,14 @@
 
 <owl:Class rdf:about="#AirPollution">
   <rdfs:subClassOf rdf:resource="#RiskFactor"/>
-  <rdfs:label xml:lang="en">Air Pollution Exposure</rdfs:label>
   <rdfs:label xml:lang="fr">Exposition à la pollution atmosphérique</rdfs:label>
+  <rdfs:label xml:lang="en">Air Pollution Exposure</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#AllergenExposure">
   <rdfs:subClassOf rdf:resource="#RiskFactor"/>
-  <rdfs:label xml:lang="fr">Exposition aux allergènes (pollen, acariens)</rdfs:label>
   <rdfs:label xml:lang="en">Allergen Exposure</rdfs:label>
+  <rdfs:label xml:lang="fr">Exposition aux allergènes (pollen, acariens)</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#PenicillinAllergy">
@@ -768,8 +768,8 @@
 
 <owl:Class rdf:about="#Antibiotic">
   <rdfs:subClassOf rdf:resource="#Medication"/>
-  <rdfs:label xml:lang="en">Antibiotic</rdfs:label>
   <rdfs:label xml:lang="fr">Antibiotique</rdfs:label>
+  <rdfs:label xml:lang="en">Antibiotic</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#Bronchodilator">
@@ -786,8 +786,8 @@
 
 <owl:Class rdf:about="#AnalgesicAntipyretic">
   <rdfs:subClassOf rdf:resource="#Medication"/>
-  <rdfs:label xml:lang="fr">Antalgique / Antipyrétique</rdfs:label>
   <rdfs:label xml:lang="en">Analgesic / Antipyretic</rdfs:label>
+  <rdfs:label xml:lang="fr">Antalgique / Antipyrétique</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#Antiviral">
@@ -798,8 +798,8 @@
 
 <owl:Class rdf:about="#Antihistamine">
   <rdfs:subClassOf rdf:resource="#Medication"/>
-  <rdfs:label xml:lang="en">Antihistamine</rdfs:label>
   <rdfs:label xml:lang="fr">Antihistaminique</rdfs:label>
+  <rdfs:label xml:lang="en">Antihistamine</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#Mucolytic">
@@ -816,6 +816,12 @@
       <owl:someValuesFrom rdf:resource="#PenicillinAllergy"/>
     </owl:Restriction>
   </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPrescription"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:label xml:lang="en">Amoxicillin</rdfs:label>
   <rdfs:label xml:lang="fr">Amoxicilline</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">372687004</snomedCode>
@@ -823,8 +829,14 @@
 
 <owl:Class rdf:about="#Azithromycin">
   <rdfs:subClassOf rdf:resource="#Antibiotic"/>
-  <rdfs:label xml:lang="en">Azithromycin</rdfs:label>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPrescription"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:label xml:lang="fr">Azithromycine</rdfs:label>
+  <rdfs:label xml:lang="en">Azithromycin</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">387531004</snomedCode>
 </owl:Class>
 
@@ -842,8 +854,14 @@
       <owl:someValuesFrom rdf:resource="#Dyspnea"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="fr">Salbutamol (Ventoline)</rdfs:label>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPrescription"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:label xml:lang="en">Salbutamol (Albuterol)</rdfs:label>
+  <rdfs:label xml:lang="fr">Salbutamol (Ventoline)</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">372895004</snomedCode>
 </owl:Class>
 
@@ -861,13 +879,25 @@
       <owl:someValuesFrom rdf:resource="#Wheezing"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="fr">Bromure d'ipratropium</rdfs:label>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPrescription"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:label xml:lang="en">Ipratropium Bromide</rdfs:label>
+  <rdfs:label xml:lang="fr">Bromure d'ipratropium</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">372518007</snomedCode>
 </owl:Class>
 
 <owl:Class rdf:about="#Budesonide">
   <rdfs:subClassOf rdf:resource="#Corticosteroid"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPrescription"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:label xml:lang="en">Budesonide (Inhaled)</rdfs:label>
   <rdfs:label xml:lang="fr">Budésonide (Inhalé)</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">387361006</snomedCode>
@@ -879,6 +909,12 @@
     <owl:Restriction>
       <owl:onProperty rdf:resource="#contraindicatedFor"/>
       <owl:someValuesFrom rdf:resource="#PepticUlcerHistory"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPrescription"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
     </owl:Restriction>
   </rdfs:subClassOf>
   <rdfs:label xml:lang="fr">Prednisolone</rdfs:label>
@@ -912,6 +948,12 @@
       <owl:someValuesFrom rdf:resource="#Myalgia"/>
     </owl:Restriction>
   </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPrescription"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:label xml:lang="en">Paracetamol (Acetaminophen)</rdfs:label>
   <rdfs:label xml:lang="fr">Paracétamol</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">387517004</snomedCode>
@@ -943,6 +985,12 @@
       <owl:someValuesFrom rdf:resource="#PepticUlcerHistory"/>
     </owl:Restriction>
   </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPrescription"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:label xml:lang="fr">Ibuprofène</rdfs:label>
   <rdfs:label xml:lang="en">Ibuprofen</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">387207008</snomedCode>
@@ -950,6 +998,12 @@
 
 <owl:Class rdf:about="#Oseltamivir">
   <rdfs:subClassOf rdf:resource="#Antiviral"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPrescription"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:label xml:lang="en">Oseltamivir</rdfs:label>
   <rdfs:label xml:lang="fr">Oseltamivir (Tamiflu)</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">777006006</snomedCode>
@@ -975,8 +1029,14 @@
       <owl:someValuesFrom rdf:resource="#NasalCongestion"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="en">Cetirizine</rdfs:label>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPrescription"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:label xml:lang="fr">Cétirizine</rdfs:label>
+  <rdfs:label xml:lang="en">Cetirizine</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">372523007</snomedCode>
 </owl:Class>
 
@@ -988,15 +1048,21 @@
       <owl:someValuesFrom rdf:resource="#ProductiveCough"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="fr">Acétylcystéine</rdfs:label>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPrescription"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:label xml:lang="en">Acetylcysteine</rdfs:label>
+  <rdfs:label xml:lang="fr">Acétylcystéine</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">387440002</snomedCode>
 </owl:Class>
 
 <owl:Class rdf:about="#RespiratoryDisease">
   <rdfs:subClassOf rdf:resource="#Disease"/>
-  <rdfs:label xml:lang="en">Respiratory Disease</rdfs:label>
   <rdfs:label xml:lang="fr">Maladie respiratoire</rdfs:label>
+  <rdfs:label xml:lang="en">Respiratory Disease</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">50043002</snomedCode>
 </owl:Class>
 
@@ -1031,15 +1097,15 @@
       </owl:intersectionOf>
     </owl:Class>
   </owl:equivalentClass>
-  <rdfs:label xml:lang="en">Lower Respiratory Tract Disease</rdfs:label>
   <rdfs:label xml:lang="fr">Maladie des voies respiratoires inférieures</rdfs:label>
+  <rdfs:label xml:lang="en">Lower Respiratory Tract Disease</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">50417007</snomedCode>
 </owl:Class>
 
 <owl:Class rdf:about="#ChronicRespiratoryDisease">
   <rdfs:subClassOf rdf:resource="#RespiratoryDisease"/>
-  <rdfs:label xml:lang="fr">Maladie respiratoire chronique</rdfs:label>
   <rdfs:label xml:lang="en">Chronic Respiratory Disease</rdfs:label>
+  <rdfs:label xml:lang="fr">Maladie respiratoire chronique</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#InfectiousDisease">
@@ -1072,8 +1138,8 @@
       </owl:intersectionOf>
     </owl:Class>
   </owl:equivalentClass>
-  <rdfs:label xml:lang="en">Viral Respiratory Disease</rdfs:label>
   <rdfs:label xml:lang="fr">Maladie respiratoire virale</rdfs:label>
+  <rdfs:label xml:lang="en">Viral Respiratory Disease</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#BacterialRespiratoryDisease">
@@ -1106,12 +1172,30 @@
       </owl:intersectionOf>
     </owl:Class>
   </owl:equivalentClass>
-  <rdfs:label xml:lang="en">Severe Respiratory Disease</rdfs:label>
   <rdfs:label xml:lang="fr">Maladie respiratoire sévère</rdfs:label>
+  <rdfs:label xml:lang="en">Severe Respiratory Disease</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#AcuteNasopharyngitis">
   <rdfs:subClassOf rdf:resource="#UpperRespiratoryTractDisease"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#severityLevel"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MODÉRÉ</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isContagious"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#typicalDurationDays"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#affects"/>
@@ -1242,10 +1326,29 @@
   <rdfs:label xml:lang="fr">Rhinopharyngite aiguë (Rhume)</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">82272006</snomedCode>
   <icd10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J00</icd10Code>
+  <clinicalGuideline xml:lang="fr">Traitement symptomatique (repos, hydratation, antipyrétiques) ; antibiothérapie non recommandée (origine virale).</clinicalGuideline>
 </owl:Class>
 
 <owl:Class rdf:about="#AcuteSinusitis">
   <rdfs:subClassOf rdf:resource="#UpperRespiratoryTractDisease"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#severityLevel"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MODÉRÉ</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isContagious"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#typicalDurationDays"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#affects"/>
@@ -1340,10 +1443,29 @@
   <rdfs:label xml:lang="fr">Sinusite aiguë</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">195653007</snomedCode>
   <icd10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J01</icd10Code>
+  <clinicalGuideline xml:lang="fr">Antalgiques en première intention ; antibiothérapie réservée aux formes bactériennes persistantes (&gt; 10 jours) ou sévères.</clinicalGuideline>
 </owl:Class>
 
 <owl:Class rdf:about="#AcutePharyngitis">
   <rdfs:subClassOf rdf:resource="#UpperRespiratoryTractDisease"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#severityLevel"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MODÉRÉ</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isContagious"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#typicalDurationDays"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#affects"/>
@@ -1426,10 +1548,29 @@
   <rdfs:label xml:lang="en">Acute Pharyngitis (Strep / Viral Throat)</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">27321001</snomedCode>
   <icd10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J02</icd10Code>
+  <clinicalGuideline xml:lang="fr">Test rapide streptocoque (TROD) recommandé ; amoxicilline si positif (azithromycine en cas d'allergie à la pénicilline).</clinicalGuideline>
 </owl:Class>
 
 <owl:Class rdf:about="#AcuteBronchitis">
   <rdfs:subClassOf rdf:resource="#LowerRespiratoryTractDisease"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#severityLevel"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MODÉRÉ</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isContagious"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#typicalDurationDays"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#affects"/>
@@ -1530,10 +1671,29 @@
   <rdfs:label xml:lang="en">Acute Bronchitis</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10509002</snomedCode>
   <icd10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J20</icd10Code>
+  <clinicalGuideline xml:lang="fr">Prise en charge symptomatique (hydratation, antipyrétiques, bronchodilatateur si sifflement) ; pas d'antibiotiques en première intention.</clinicalGuideline>
 </owl:Class>
 
 <owl:Class rdf:about="#CommunityAcquiredPneumonia">
   <rdfs:subClassOf rdf:resource="#LowerRespiratoryTractDisease"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#severityLevel"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">URGENT</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isContagious"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#typicalDurationDays"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#affects"/>
@@ -1636,14 +1796,33 @@
       <owl:someValuesFrom rdf:resource="#Paracetamol"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="en">Community-Acquired Pneumonia</rdfs:label>
   <rdfs:label xml:lang="fr">Pneumonie aiguë communautaire</rdfs:label>
+  <rdfs:label xml:lang="en">Community-Acquired Pneumonia</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">385093006</snomedCode>
   <icd10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J18</icd10Code>
+  <clinicalGuideline xml:lang="fr">Évaluation de gravité (CURB-65 / SpO2) et antibiothérapie probabiliste précoce ciblant le pneumocoque (amoxicilline ou macrolide).</clinicalGuideline>
 </owl:Class>
 
 <owl:Class rdf:about="#ViralInfluenza">
   <rdfs:subClassOf rdf:resource="#LowerRespiratoryTractDisease"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#severityLevel"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MODÉRÉ</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isContagious"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#typicalDurationDays"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#affects"/>
@@ -1744,10 +1923,29 @@
   <rdfs:label xml:lang="fr">Grippe saisonnière</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6142004</snomedCode>
   <icd10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J10</icd10Code>
+  <clinicalGuideline xml:lang="fr">Isolement, repos et antipyrétiques ; oseltamivir à envisager précocement (&lt; 48 h) chez les patients à risque ou formes graves.</clinicalGuideline>
 </owl:Class>
 
 <owl:Class rdf:about="#COVID19">
   <rdfs:subClassOf rdf:resource="#LowerRespiratoryTractDisease"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#severityLevel"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">URGENT</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isContagious"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#typicalDurationDays"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#affects"/>
@@ -1848,10 +2046,29 @@
   <rdfs:label xml:lang="fr">COVID-19 (Infection à SARS-CoV-2)</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1119302008</snomedCode>
   <icd10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">U07.1</icd10Code>
+  <clinicalGuideline xml:lang="fr">Isolement, surveillance SpO2 rapprochée, traitement symptomatique et corticothérapie uniquement en cas de forme sévère hypoxémiante.</clinicalGuideline>
 </owl:Class>
 
 <owl:Class rdf:about="#BronchialAsthma">
   <rdfs:subClassOf rdf:resource="#ChronicRespiratoryDisease"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#severityLevel"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">URGENT</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isContagious"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#typicalDurationDays"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">365</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#affects"/>
@@ -1924,14 +2141,33 @@
       <owl:someValuesFrom rdf:resource="#Prednisolone"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="en">Bronchial Asthma</rdfs:label>
   <rdfs:label xml:lang="fr">Asthme bronchique</rdfs:label>
+  <rdfs:label xml:lang="en">Bronchial Asthma</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">195967001</snomedCode>
   <icd10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J45</icd10Code>
+  <clinicalGuideline xml:lang="fr">Pathologie chronique : bronchodilatateur de secours (salbutamol) en crise aiguë, corticoïde inhalé de fond (budésonide) et éviction des allergènes.</clinicalGuideline>
 </owl:Class>
 
 <owl:Class rdf:about="#COPD">
   <rdfs:subClassOf rdf:resource="#ChronicRespiratoryDisease"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#severityLevel"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">URGENT</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isContagious"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#typicalDurationDays"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">365</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#affects"/>
@@ -2022,14 +2258,33 @@
       <owl:someValuesFrom rdf:resource="#Acetylcysteine"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:label xml:lang="en">Chronic Obstructive Pulmonary Disease (COPD)</rdfs:label>
   <rdfs:label xml:lang="fr">Bronchopneumopathie chronique obstructive (BPCO)</rdfs:label>
+  <rdfs:label xml:lang="en">Chronic Obstructive Pulmonary Disease (COPD)</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">13645005</snomedCode>
   <icd10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J44</icd10Code>
+  <clinicalGuideline xml:lang="fr">Pathologie chronique : sevrage tabagique prioritaire, bronchodilatateurs inhalés (ipratropium/salbutamol) et corticoïde inhalé selon la sévérité.</clinicalGuideline>
 </owl:Class>
 
 <owl:Class rdf:about="#AllergicRhinitis">
   <rdfs:subClassOf rdf:resource="#ChronicRespiratoryDisease"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#severityLevel"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">FAIBLE</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isContagious"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#typicalDurationDays"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#affects"/>
@@ -2094,6 +2349,7 @@
   <rdfs:label xml:lang="fr">Rhinite allergique</rdfs:label>
   <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">61582000</snomedCode>
   <icd10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J30</icd10Code>
+  <clinicalGuideline xml:lang="fr">Éviction des allergènes, antihistaminique oral (cétirizine) et corticoïde intranasal (budésonide) en cas de gêne persistante.</clinicalGuideline>
 </owl:Class>
 
 <owl:Class rdf:about="#UrgentTriagePatient">
@@ -2121,8 +2377,8 @@
       </owl:intersectionOf>
     </owl:Class>
   </owl:equivalentClass>
-  <rdfs:label xml:lang="fr">Patient en urgence respiratoire</rdfs:label>
   <rdfs:label xml:lang="en">Urgent Triage Patient</rdfs:label>
+  <rdfs:label xml:lang="fr">Patient en urgence respiratoire</rdfs:label>
 </owl:Class>
 
 <owl:Class rdf:about="#SuspectedBacterialPatient">
@@ -2184,8 +2440,8 @@
       </owl:intersectionOf>
     </owl:Class>
   </owl:equivalentClass>
-  <rdfs:label xml:lang="fr">Patient suspect de crise d'asthme</rdfs:label>
   <rdfs:label xml:lang="en">Suspected Asthma Exacerbation Patient</rdfs:label>
+  <rdfs:label xml:lang="fr">Patient suspect de crise d'asthme</rdfs:label>
 </owl:Class>
 
 <owl:NamedIndividual rdf:about="#inst_RespiratorySystem">
@@ -2367,6 +2623,90 @@
   <rdf:type rdf:resource="#PepticUlcerHistory"/>
 </owl:NamedIndividual>
 
+<owl:NamedIndividual rdf:about="#dis_AcuteNasopharyngitis">
+  <rdf:type rdf:resource="#AcuteNasopharyngitis"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dis_AcuteSinusitis">
+  <rdf:type rdf:resource="#AcuteSinusitis"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dis_AcutePharyngitis">
+  <rdf:type rdf:resource="#AcutePharyngitis"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dis_AcuteBronchitis">
+  <rdf:type rdf:resource="#AcuteBronchitis"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dis_CommunityAcquiredPneumonia">
+  <rdf:type rdf:resource="#CommunityAcquiredPneumonia"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dis_ViralInfluenza">
+  <rdf:type rdf:resource="#ViralInfluenza"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dis_COVID19">
+  <rdf:type rdf:resource="#COVID19"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dis_BronchialAsthma">
+  <rdf:type rdf:resource="#BronchialAsthma"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dis_COPD">
+  <rdf:type rdf:resource="#COPD"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dis_AllergicRhinitis">
+  <rdf:type rdf:resource="#AllergicRhinitis"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#med_Amoxicillin">
+  <rdf:type rdf:resource="#Amoxicillin"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#med_Azithromycin">
+  <rdf:type rdf:resource="#Azithromycin"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#med_Salbutamol">
+  <rdf:type rdf:resource="#Salbutamol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#med_Ipratropium">
+  <rdf:type rdf:resource="#Ipratropium"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#med_Budesonide">
+  <rdf:type rdf:resource="#Budesonide"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#med_Prednisolone">
+  <rdf:type rdf:resource="#Prednisolone"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#med_Paracetamol">
+  <rdf:type rdf:resource="#Paracetamol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#med_Ibuprofen">
+  <rdf:type rdf:resource="#Ibuprofen"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#med_Oseltamivir">
+  <rdf:type rdf:resource="#Oseltamivir"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#med_Cetirizine">
+  <rdf:type rdf:resource="#Cetirizine"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#med_Acetylcysteine">
+  <rdf:type rdf:resource="#Acetylcysteine"/>
+</owl:NamedIndividual>
+
 <owl:NamedIndividual rdf:about="#Patient_01_Karim">
   <rdf:type rdf:resource="#Patient"/>
   <presentsSymptom rdf:resource="#sym_HighFever"/>
@@ -2376,10 +2716,15 @@
   <presentsSymptom rdf:resource="#sym_Chills"/>
   <hasRiskProfile rdf:resource="#rf_ElderlyAge"/>
   <hasRiskProfile rdf:resource="#rf_Smoking"/>
+  <diagnosedWith rdf:resource="#dis_CommunityAcquiredPneumonia"/>
+  <prescribedMedication rdf:resource="#med_Amoxicillin"/>
+  <prescribedMedication rdf:resource="#med_Azithromycin"/>
+  <prescribedMedication rdf:resource="#med_Paracetamol"/>
   <patientName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Karim Benali</patientName>
   <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">68</patientAge>
   <bodyTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">39.4</bodyTemperature>
   <oxygenSaturation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">91</oxygenSaturation>
+  <severityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">URGENT</severityLevel>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Patient_02_Lina">
@@ -2391,10 +2736,14 @@
   <presentsSymptom rdf:resource="#sym_MildFever"/>
   <hasRiskProfile rdf:resource="#rf_Childhood"/>
   <hasRiskProfile rdf:resource="#rf_CrowdedEnvironments"/>
+  <diagnosedWith rdf:resource="#dis_AcuteNasopharyngitis"/>
+  <prescribedMedication rdf:resource="#med_Paracetamol"/>
+  <prescribedMedication rdf:resource="#med_Cetirizine"/>
   <patientName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lina Mansouri</patientName>
   <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</patientAge>
   <bodyTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.9</bodyTemperature>
   <oxygenSaturation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">99</oxygenSaturation>
+  <severityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MODÉRÉ</severityLevel>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Patient_03_Yanis">
@@ -2404,10 +2753,14 @@
   <presentsSymptom rdf:resource="#sym_DryCough"/>
   <hasRiskProfile rdf:resource="#rf_AllergenExposure"/>
   <hasRiskProfile rdf:resource="#rf_Childhood"/>
+  <diagnosedWith rdf:resource="#dis_BronchialAsthma"/>
+  <prescribedMedication rdf:resource="#med_Salbutamol"/>
+  <prescribedMedication rdf:resource="#med_Budesonide"/>
   <patientName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yanis Haddad</patientName>
   <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</patientAge>
   <bodyTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">36.9</bodyTemperature>
   <oxygenSaturation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">94</oxygenSaturation>
+  <severityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">URGENT</severityLevel>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Patient_04_Salma">
@@ -2418,10 +2771,14 @@
   <presentsSymptom rdf:resource="#sym_Fatigue"/>
   <presentsSymptom rdf:resource="#sym_Myalgia"/>
   <hasRiskProfile rdf:resource="#rf_CloseContact"/>
+  <diagnosedWith rdf:resource="#dis_COVID19"/>
+  <prescribedMedication rdf:resource="#med_Paracetamol"/>
+  <prescribedMedication rdf:resource="#med_Prednisolone"/>
   <patientName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Salma Khelifi</patientName>
   <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">34</patientAge>
   <bodyTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">39.1</bodyTemperature>
   <oxygenSaturation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">97</oxygenSaturation>
+  <severityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">URGENT</severityLevel>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Patient_05_Omar">
@@ -2433,10 +2790,16 @@
   <hasRiskProfile rdf:resource="#rf_Smoking"/>
   <hasRiskProfile rdf:resource="#rf_ElderlyAge"/>
   <hasRiskProfile rdf:resource="#rf_AirPollution"/>
+  <diagnosedWith rdf:resource="#dis_COPD"/>
+  <prescribedMedication rdf:resource="#med_Ipratropium"/>
+  <prescribedMedication rdf:resource="#med_Salbutamol"/>
+  <prescribedMedication rdf:resource="#med_Budesonide"/>
+  <prescribedMedication rdf:resource="#med_Acetylcysteine"/>
   <patientName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Omar Ziani</patientName>
   <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">71</patientAge>
   <bodyTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.1</bodyTemperature>
   <oxygenSaturation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</oxygenSaturation>
+  <severityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">URGENT</severityLevel>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Patient_06_Nadia">
@@ -2447,10 +2810,14 @@
   <presentsSymptom rdf:resource="#sym_Fatigue"/>
   <hasRiskProfile rdf:resource="#rf_CloseContact"/>
   <hasRiskProfile rdf:resource="#rf_PenicillinAllergy"/>
+  <diagnosedWith rdf:resource="#dis_AcutePharyngitis"/>
+  <prescribedMedication rdf:resource="#med_Azithromycin"/>
+  <prescribedMedication rdf:resource="#med_Paracetamol"/>
   <patientName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nadia Toumi</patientName>
   <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</patientAge>
   <bodyTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">38.8</bodyTemperature>
   <oxygenSaturation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">98</oxygenSaturation>
+  <severityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">URGENT</severityLevel>
 </owl:NamedIndividual>
 
 <owl:AllDisjointClasses>

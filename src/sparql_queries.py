@@ -133,4 +133,54 @@ ORDER BY ?spo2 DESC(?temp)""",
 }
 ORDER BY ?maladieLabel""",
     },
+    {
+        "id": "q9_disease_clinical_metadata",
+        "title": "9. Métadonnées cliniques : gravité, contagiosité, durée et recommandations",
+        "description": "Extrait `severityLevel`, `isContagious`, `typicalDurationDays` (restrictions `owl:hasValue`) et `clinicalGuideline`.",
+        "query": PREFIXES + """SELECT ?maladieLabel ?gravite ?contagieuse ?dureeJours ?guideline WHERE {
+  ?maladie rdfs:subClassOf ?rSev, ?rCont, ?rDur .
+  ?rSev a owl:Restriction ; owl:onProperty :severityLevel ; owl:hasValue ?gravite .
+  ?rCont a owl:Restriction ; owl:onProperty :isContagious ; owl:hasValue ?contagieuse .
+  ?rDur a owl:Restriction ; owl:onProperty :typicalDurationDays ; owl:hasValue ?dureeJours .
+  ?maladie rdfs:label ?maladieLabel . FILTER(LANG(?maladieLabel) = "fr")
+  OPTIONAL { ?maladie :clinicalGuideline ?guideline . FILTER(LANG(?guideline) = "fr") }
+}
+ORDER BY ?maladieLabel""",
+    },
+    {
+        "id": "q10_medication_symptom_relief",
+        "title": "10. Médicaments : symptômes soulagés (treatsSymptom) & ordonnance",
+        "description": "Liste les médicaments avec leur statut de prescription (`requiresPrescription`) et les symptômes soulagés (`treatsSymptom`).",
+        "query": PREFIXES + """SELECT ?medLabel ?ordonnance (GROUP_CONCAT(DISTINCT ?symOut; SEPARATOR=", ") AS ?symptomesSoulages) WHERE {
+  ?med rdfs:subClassOf ?rRx .
+  ?rRx a owl:Restriction ; owl:onProperty :requiresPrescription ; owl:hasValue ?ordonnance .
+  ?med rdfs:label ?medLabel . FILTER(LANG(?medLabel) = "fr")
+  OPTIONAL {
+    ?med rdfs:subClassOf ?rSym .
+    ?rSym a owl:Restriction ; owl:onProperty :treatsSymptom ; owl:someValuesFrom ?sym .
+    ?sym rdfs:label ?symLabel . FILTER(LANG(?symLabel) = "fr")
+  }
+  BIND(COALESCE(?symLabel, "—") AS ?symOut)
+}
+GROUP BY ?medLabel ?ordonnance
+ORDER BY DESC(?ordonnance) ?medLabel""",
+    },
+    {
+        "id": "q11_patient_diagnoses_prescriptions",
+        "title": "11. Dossiers patients : gravité, diagnostic posé et prescriptions",
+        "description": "Interroge `severityLevel`, `diagnosedWith` et `prescribedMedication` sur les patients hospitalisés (ABox).",
+        "query": PREFIXES + """SELECT ?nom ?gravite ?diagnosticLabel (GROUP_CONCAT(DISTINCT ?medLabel; SEPARATOR=", ") AS ?prescriptions) WHERE {
+  ?p a :Patient ;
+     :patientName ?nom ;
+     :severityLevel ?gravite ;
+     :diagnosedWith ?disInst ;
+     :prescribedMedication ?medInst .
+  ?disInst a ?disCls .
+  ?disCls rdfs:label ?diagnosticLabel . FILTER(LANG(?diagnosticLabel) = "fr")
+  ?medInst a ?medCls .
+  ?medCls rdfs:label ?medLabel . FILTER(LANG(?medLabel) = "fr")
+}
+GROUP BY ?nom ?gravite ?diagnosticLabel
+ORDER BY ?gravite ?nom""",
+    },
 ]

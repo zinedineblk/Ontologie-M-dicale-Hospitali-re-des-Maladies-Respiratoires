@@ -16,6 +16,7 @@ from src.sparql_queries import PRESET_SPARQL_QUERIES
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 STATIC_INDEX = ROOT_DIR / "static" / "index.html"
+STATIC_GSAP = ROOT_DIR / "static" / "vendor" / "gsap.min.js"
 
 
 def create_handler(om: OntologyManager, engine: DiagnosticEngine):
@@ -41,6 +42,16 @@ def create_handler(om: OntologyManager, engine: DiagnosticEngine):
                 self.send_header("Content-Length", str(len(html)))
                 self.end_headers()
                 self.wfile.write(html)
+                return
+
+            if parsed.path == "/static/vendor/gsap.min.js" and STATIC_GSAP.exists():
+                js = STATIC_GSAP.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/javascript; charset=utf-8")
+                self.send_header("Content-Length", str(len(js)))
+                self.send_header("Cache-Control", "public, max-age=86400")
+                self.end_headers()
+                self.wfile.write(js)
                 return
 
             if parsed.path == "/api/bootstrap":
