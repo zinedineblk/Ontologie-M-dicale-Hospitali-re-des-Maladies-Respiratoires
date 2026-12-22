@@ -113,48 +113,53 @@ def build_html(om: OntologyManager, metrics: dict, summary: dict) -> str:
 
     protege_fig = render_figure_block(
         ASSET_DIR / "protege_classes.jpg",
-        "Figure 1 : Hiérarchie des classes de RespiratoryDiseases.owl dans Protégé Desktop (Disease, Medication, Pathogen).",
-        max_height_mm=85,
+        "Figure 1 : Hiérarchie assertee des classes dans Protégé Desktop (Disease, Medication, Pathogen).",
+        max_height_mm=65,
+    )
+    protege_reasoner_fig = render_figure_block(
+        ASSET_DIR / "protege_reasoner_log.jpg",
+        "Figure 2 : Raisonneur actif (Reasoner active), classification inférée et journal Protégé sans erreur.",
+        max_height_mm=65,
     )
     ui_diag = render_figure_block(
         ASSET_DIR / "ui_diag.png",
-        "Figure 2 : Interface MediOnto RCR — Onglet Diagnostic & Triage (constantes vitales, symptômes, score et trace).",
+        "Figure 3 : Interface MediOnto RCR — Onglet Diagnostic & Triage (constantes vitales, symptômes, score et trace).",
         max_height_mm=64,
     )
     ui_graph = render_figure_block(
         ASSET_DIR / "ui_graph.png",
-        "Figure 3 : Explorateur interactif de graphe ontologique (zoom, filtrage par catégorie et inspection SNOMED CT).",
+        "Figure 4 : Explorateur interactif de graphe ontologique (zoom, filtrage par catégorie et inspection SNOMED CT).",
         max_height_mm=64,
     )
     ui_sparql = render_figure_block(
         ASSET_DIR / "ui_sparql.png",
-        "Figure 4 : Console SPARQL 1.1 avec exécution temps réel, filtrage et export CSV.",
+        "Figure 5 : Console SPARQL 1.1 avec exécution temps réel, filtrage et export CSV.",
         max_height_mm=86,
     )
     ui_metrics = render_figure_block(
         ASSET_DIR / "ui_metrics.png",
-        "Figure 5 : Tableau de bord Métriques & Cohorte Hospitalière (indicateurs TBox/ABox et cohorte patients).",
+        "Figure 6 : Tableau de bord Métriques & Cohorte Hospitalière (indicateurs TBox/ABox et cohorte patients).",
         max_height_mm=86,
     )
 
     fig1 = render_figure_block(
         FIG_DIR / "fig1_ontology_metrics_sparql.png",
-        "Figure 6 : Répartition des 105 classes OWL par axe SNOMED CT et volume de résultats des 11 requêtes SPARQL.",
+        "Figure 7 : Répartition des 105 classes OWL par axe SNOMED CT et volume de résultats des 11 requêtes SPARQL.",
         max_height_mm=62,
     )
     fig2 = render_figure_block(
         FIG_DIR / "fig2_knowledge_graph_subgraph.png",
-        "Figure 7 : Sous-graphe sémantique OWL (Pneumonie aiguë communautaire & Asthme bronchique).",
+        "Figure 8 : Sous-graphe sémantique OWL (Pneumonie aiguë communautaire & Asthme bronchique).",
         max_height_mm=96,
     )
     fig3 = render_figure_block(
         FIG_DIR / "fig3_mereology_partof.png",
-        "Figure 8 : Méréologie anatomique transitive (partOf) et propagation affects ∘ partOf ⊑ affects.",
+        "Figure 9 : Méréologie anatomique transitive (partOf) et propagation affects ∘ partOf ⊑ affects.",
         max_height_mm=88,
     )
     fig4 = render_figure_block(
         FIG_DIR / "fig4_diagnostic_evaluation.png",
-        "Figure 9 : Scores de confiance sémantique et niveaux de triage sur la cohorte synthétique de test (10 cas).",
+        "Figure 10 : Scores de confiance sémantique et niveaux de triage sur la cohorte synthétique de test (10 cas).",
         max_height_mm=60,
     )
 
@@ -555,6 +560,14 @@ def build_html(om: OntologyManager, metrics: dict, summary: dict) -> str:
       text-align: center;
       page-break-inside: avoid;
     }}
+    .figure-row-2 {{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: start;
+      page-break-inside: avoid;
+    }}
+    .figure-row-2 .report-figure {{ margin: 4px 0 6px 0; }}
     .report-figure img {{
       max-width: 100%;
       width: auto;
@@ -834,13 +847,18 @@ def build_html(om: OntologyManager, metrics: dict, summary: dict) -> str:
       <li><strong>Serveur HTTP léger (<code>src/web_app.py</code>) :</strong> API REST (<code>/api/bootstrap</code>, <code>/api/diagnose</code>, <code>/api/sparql</code>, <code>/api/graph</code>) servant une interface autonome et les ressources locales (dont <code>static/vendor/gsap.min.js</code>) utilisables entièrement hors ligne.</li>
     </ul>
 
-    <h3 class="sub">Validation structurelle sous Protégé Desktop</h3>
+    <h3 class="sub">Validation structurelle et cohérence sous Protégé Desktop</h3>
     <p>
-      L'ouverture du fichier <code>RespiratoryDiseases.owl</code> dans Protégé Desktop confirme la cohérence de la
-      hiérarchie des classes (<code>Disease</code>, <code>Medication</code>, <code>Pathogen</code>, etc.) ainsi que la
-      prise en charge des classes définies (comme <code>Infectious Disease</code>, marquée par le symbole d'équivalence).
+      L'ouverture de <code>RespiratoryDiseases.owl</code> dans Protégé Desktop (v5.6.9, OWL API 4.5.29) confirme la
+      cohérence logique de l'ontologie : le raisonneur actif classe automatiquement les pathologies sous leurs classes
+      définies (<code>BacterialRespiratoryDisease</code>, <code>ViralRespiratoryDisease</code>,
+      <code>Upper/LowerRespiratoryTractDisease</code>, etc.) et le journal d'exécution ne rapporte aucune erreur ni
+      incohérence.
     </p>
-    {protege_fig}
+    <div class="figure-row-2">
+      {protege_fig}
+      {protege_reasoner_fig}
+    </div>
   </section>
 
   <!-- ======================= CHAPITRE 3 : INTERFACE WEB & UX ======================= -->
@@ -929,8 +947,8 @@ def build_html(om: OntologyManager, metrics: dict, summary: dict) -> str:
   <section class="page-break">
     <h2 class="section">4.2 Graphe sémantique et raisonnement méréologique</h2>
     <p>
-      La figure 7 illustre le maillage sémantique multi-relationnel centré sur deux pathologies majeures
-      (pneumonie aiguë communautaire et asthme bronchique), tandis que la figure 8 met en évidence la fermeture
+      La figure 8 illustre le maillage sémantique multi-relationnel centré sur deux pathologies majeures
+      (pneumonie aiguë communautaire et asthme bronchique), tandis que la figure 9 met en évidence la fermeture
       transitive <code>partOf+</code> et la chaîne <code>affects ∘ partOf ⊑ affects</code> entre les voies
       respiratoires supérieures et inférieures.
     </p>

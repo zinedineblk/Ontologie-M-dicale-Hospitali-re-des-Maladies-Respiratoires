@@ -395,6 +395,14 @@
       text-align: center;
       page-break-inside: avoid;
     }
+    .figure-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: start;
+      page-break-inside: avoid;
+    }
+    .figure-row-2 .report-figure { margin: 4px 0 6px 0; }
     .report-figure img {
       max-width: 100%;
       width: auto;
@@ -680,18 +688,28 @@
       <li><strong>Serveur HTTP léger (<code>src/web_app.py</code>) :</strong> API REST (<code>/api/bootstrap</code>, <code>/api/diagnose</code>, <code>/api/sparql</code>, <code>/api/graph</code>) servant une interface autonome et les ressources locales (dont <code>static/vendor/gsap.min.js</code>) utilisables entièrement hors ligne.</li>
     </ul>
 
-    <h3 class="sub">Validation structurelle sous Protégé Desktop</h3>
+    <h3 class="sub">Validation structurelle et cohérence sous Protégé Desktop</h3>
     <p>
-      L'ouverture du fichier <code>RespiratoryDiseases.owl</code> dans Protégé Desktop confirme la cohérence de la
-      hiérarchie des classes (<code>Disease</code>, <code>Medication</code>, <code>Pathogen</code>, etc.) ainsi que la
-      prise en charge des classes définies (comme <code>Infectious Disease</code>, marquée par le symbole d'équivalence).
+      L'ouverture de <code>RespiratoryDiseases.owl</code> dans Protégé Desktop (v5.6.9, OWL API 4.5.29) confirme la
+      cohérence logique de l'ontologie : le raisonneur actif classe automatiquement les pathologies sous leurs classes
+      définies (<code>BacterialRespiratoryDisease</code>, <code>ViralRespiratoryDisease</code>,
+      <code>Upper/LowerRespiratoryTractDisease</code>, etc.) et le journal d'exécution ne rapporte aucune erreur ni
+      incohérence.
     </p>
-    
+    <div class="figure-row-2">
+      
     <figure class="report-figure">
-      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/assets/protege_classes.jpg" alt="Figure 1 : Hiérarchie des classes de RespiratoryDiseases.owl dans Protégé Desktop (Disease, Medication, Pathogen)." style="max-height:85mm;" />
-      <figcaption>Figure 1 : Hiérarchie des classes de RespiratoryDiseases.owl dans Protégé Desktop (Disease, Medication, Pathogen).</figcaption>
+      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/assets/protege_classes.jpg" alt="Figure 1 : Hiérarchie assertee des classes dans Protégé Desktop (Disease, Medication, Pathogen)." style="max-height:65mm;" />
+      <figcaption>Figure 1 : Hiérarchie assertee des classes dans Protégé Desktop (Disease, Medication, Pathogen).</figcaption>
     </figure>
     
+      
+    <figure class="report-figure">
+      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/assets/protege_reasoner_log.jpg" alt="Figure 2 : Raisonneur actif (Reasoner active), classification inférée et journal Protégé sans erreur." style="max-height:65mm;" />
+      <figcaption>Figure 2 : Raisonneur actif (Reasoner active), classification inférée et journal Protégé sans erreur.</figcaption>
+    </figure>
+    
+    </div>
   </section>
 
   <!-- ======================= CHAPITRE 3 : INTERFACE WEB & UX ======================= -->
@@ -717,8 +735,8 @@
     </p>
     
     <figure class="report-figure">
-      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/assets/ui_diag.png" alt="Figure 2 : Interface MediOnto RCR — Onglet Diagnostic &amp; Triage (constantes vitales, symptômes, score et trace)." style="max-height:64mm;" />
-      <figcaption>Figure 2 : Interface MediOnto RCR — Onglet Diagnostic &amp; Triage (constantes vitales, symptômes, score et trace).</figcaption>
+      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/assets/ui_diag.png" alt="Figure 3 : Interface MediOnto RCR — Onglet Diagnostic &amp; Triage (constantes vitales, symptômes, score et trace)." style="max-height:64mm;" />
+      <figcaption>Figure 3 : Interface MediOnto RCR — Onglet Diagnostic &amp; Triage (constantes vitales, symptômes, score et trace).</figcaption>
     </figure>
     
 
@@ -730,8 +748,8 @@
     </p>
     
     <figure class="report-figure">
-      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/assets/ui_graph.png" alt="Figure 3 : Explorateur interactif de graphe ontologique (zoom, filtrage par catégorie et inspection SNOMED CT)." style="max-height:64mm;" />
-      <figcaption>Figure 3 : Explorateur interactif de graphe ontologique (zoom, filtrage par catégorie et inspection SNOMED CT).</figcaption>
+      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/assets/ui_graph.png" alt="Figure 4 : Explorateur interactif de graphe ontologique (zoom, filtrage par catégorie et inspection SNOMED CT)." style="max-height:64mm;" />
+      <figcaption>Figure 4 : Explorateur interactif de graphe ontologique (zoom, filtrage par catégorie et inspection SNOMED CT).</figcaption>
     </figure>
     
   </section>
@@ -745,8 +763,8 @@
     </p>
     
     <figure class="report-figure">
-      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/assets/ui_sparql.png" alt="Figure 4 : Console SPARQL 1.1 avec exécution temps réel, filtrage et export CSV." style="max-height:86mm;" />
-      <figcaption>Figure 4 : Console SPARQL 1.1 avec exécution temps réel, filtrage et export CSV.</figcaption>
+      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/assets/ui_sparql.png" alt="Figure 5 : Console SPARQL 1.1 avec exécution temps réel, filtrage et export CSV." style="max-height:86mm;" />
+      <figcaption>Figure 5 : Console SPARQL 1.1 avec exécution temps réel, filtrage et export CSV.</figcaption>
     </figure>
     
 
@@ -758,8 +776,8 @@
     </p>
     
     <figure class="report-figure">
-      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/assets/ui_metrics.png" alt="Figure 5 : Tableau de bord Métriques &amp; Cohorte Hospitalière (indicateurs TBox/ABox et cohorte patients)." style="max-height:86mm;" />
-      <figcaption>Figure 5 : Tableau de bord Métriques &amp; Cohorte Hospitalière (indicateurs TBox/ABox et cohorte patients).</figcaption>
+      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/assets/ui_metrics.png" alt="Figure 6 : Tableau de bord Métriques &amp; Cohorte Hospitalière (indicateurs TBox/ABox et cohorte patients)." style="max-height:86mm;" />
+      <figcaption>Figure 6 : Tableau de bord Métriques &amp; Cohorte Hospitalière (indicateurs TBox/ABox et cohorte patients).</figcaption>
     </figure>
     
   </section>
@@ -796,8 +814,8 @@
     </table>
     
     <figure class="report-figure">
-      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/figures/fig1_ontology_metrics_sparql.png" alt="Figure 6 : Répartition des 105 classes OWL par axe SNOMED CT et volume de résultats des 11 requêtes SPARQL." style="max-height:62mm;" />
-      <figcaption>Figure 6 : Répartition des 105 classes OWL par axe SNOMED CT et volume de résultats des 11 requêtes SPARQL.</figcaption>
+      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/figures/fig1_ontology_metrics_sparql.png" alt="Figure 7 : Répartition des 105 classes OWL par axe SNOMED CT et volume de résultats des 11 requêtes SPARQL." style="max-height:62mm;" />
+      <figcaption>Figure 7 : Répartition des 105 classes OWL par axe SNOMED CT et volume de résultats des 11 requêtes SPARQL.</figcaption>
     </figure>
     
   </section>
@@ -805,21 +823,21 @@
   <section class="page-break">
     <h2 class="section">4.2 Graphe sémantique et raisonnement méréologique</h2>
     <p>
-      La figure 7 illustre le maillage sémantique multi-relationnel centré sur deux pathologies majeures
-      (pneumonie aiguë communautaire et asthme bronchique), tandis que la figure 8 met en évidence la fermeture
+      La figure 8 illustre le maillage sémantique multi-relationnel centré sur deux pathologies majeures
+      (pneumonie aiguë communautaire et asthme bronchique), tandis que la figure 9 met en évidence la fermeture
       transitive <code>partOf+</code> et la chaîne <code>affects ∘ partOf ⊑ affects</code> entre les voies
       respiratoires supérieures et inférieures.
     </p>
     
     <figure class="report-figure">
-      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/figures/fig2_knowledge_graph_subgraph.png" alt="Figure 7 : Sous-graphe sémantique OWL (Pneumonie aiguë communautaire &amp; Asthme bronchique)." style="max-height:96mm;" />
-      <figcaption>Figure 7 : Sous-graphe sémantique OWL (Pneumonie aiguë communautaire &amp; Asthme bronchique).</figcaption>
+      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/figures/fig2_knowledge_graph_subgraph.png" alt="Figure 8 : Sous-graphe sémantique OWL (Pneumonie aiguë communautaire &amp; Asthme bronchique)." style="max-height:96mm;" />
+      <figcaption>Figure 8 : Sous-graphe sémantique OWL (Pneumonie aiguë communautaire &amp; Asthme bronchique).</figcaption>
     </figure>
     
     
     <figure class="report-figure">
-      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/figures/fig3_mereology_partof.png" alt="Figure 8 : Méréologie anatomique transitive (partOf) et propagation affects ∘ partOf ⊑ affects." style="max-height:88mm;" />
-      <figcaption>Figure 8 : Méréologie anatomique transitive (partOf) et propagation affects ∘ partOf ⊑ affects.</figcaption>
+      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/figures/fig3_mereology_partof.png" alt="Figure 9 : Méréologie anatomique transitive (partOf) et propagation affects ∘ partOf ⊑ affects." style="max-height:88mm;" />
+      <figcaption>Figure 9 : Méréologie anatomique transitive (partOf) et propagation affects ∘ partOf ⊑ affects.</figcaption>
     </figure>
     
   </section>
@@ -857,8 +875,8 @@
 
     
     <figure class="report-figure">
-      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/figures/fig4_diagnostic_evaluation.png" alt="Figure 9 : Scores de confiance sémantique et niveaux de triage sur la cohorte synthétique de test (10 cas)." style="max-height:60mm;" />
-      <figcaption>Figure 9 : Scores de confiance sémantique et niveaux de triage sur la cohorte synthétique de test (10 cas).</figcaption>
+      <img src="file:///C:/Users/PC%20DELL/OneDrive/Bureau/medionto-rcr-respiratory/docs/figures/fig4_diagnostic_evaluation.png" alt="Figure 10 : Scores de confiance sémantique et niveaux de triage sur la cohorte synthétique de test (10 cas)." style="max-height:60mm;" />
+      <figcaption>Figure 10 : Scores de confiance sémantique et niveaux de triage sur la cohorte synthétique de test (10 cas).</figcaption>
     </figure>
     
 
